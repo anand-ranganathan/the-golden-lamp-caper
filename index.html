@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    ==========================================================================
+    THE GOLDEN LAMP CAPER: A RIDICULOUSLY EPIC MASHUP MUSICAL
+    Full-Length (~60 Min) 7-Page Interactive Digital Broadway Playbill
+    ==========================================================================
+    PARENT QUICK-EDIT GUIDE:
+    Search for "DEFAULT_SURPRISE_CONFIG" in the <script> section to hardcode
+    your real-world Golden Ticket surprise, or use "Parent Mode" on the
+    Surprise! page.
+    ==========================================================================
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PLAYBILL: The Golden Lamp Caper</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --playbill-yellow: #FFD200;
+      --velvet-crimson: #8B0000;
+      --program-cream: #FDFBF7;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #111115;
+      color: #1a1a1a;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+
+    .font-playbill {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.08em;
+    }
+
+    .font-serif-stage {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Page Transitions */
+    .page-panel {
+      display: none;
+      animation: pageFade 0.25s ease-out;
+    }
+    .page-panel.active {
+      display: block;
+    }
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Incremental Word-by-Word Karaoke Highlighting */
+    .k-line {
+      transition: all 0.25s ease;
+      opacity: 0.4;
+      transform: scale(0.97);
+    }
+    .k-line.active-line {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .k-word {
+      display: inline-block;
+      margin-right: 0.28em;
+      transition: color 0.12s ease, transform 0.12s ease, text-shadow 0.12s ease;
+      color: #9ca3af;
+    }
+    .k-word.past {
+      color: #FFD200;
+    }
+    .k-word.active {
+      color: #ffffff;
+      background: linear-gradient(135deg, #eab308, #f59e0b);
+      padding: 0 5px;
+      border-radius: 5px;
+      transform: scale(1.12);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 0 12px rgba(255, 210, 0, 0.6);
+    }
+
+    /* Velvet Curtain Animation */
+    .curtain-left, .curtain-right {
+      transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+      background-image: repeating-linear-gradient(
+        90deg,
+        #7a0000 0px,
+        #9e0b0b 14px,
+        #5e0000 28px,
+        #8b0000 42px
+      );
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.7);
+    }
+    .curtains-open .curtain-left {
+      transform: translateX(-92%);
+    }
+    .curtains-open .curtain-right {
+      transform: translateX(92%);
+    }
+
+    /* Golden Ticket Shimmer */
+    .golden-ticket {
+      background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 28%, #b38728 52%, #fbf5b7 78%, #aa771c 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .golden-ticket::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent);
+      transform: rotate(25deg);
+      animation: shimmer 3.2s infinite;
+    }
+    @keyframes shimmer {
+      0% { left: -60%; }
+      60%, 100% { left: 130%; }
+    }
+
+    /* Hide scrollbar for horizontal nav/pills */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center bg-neutral-950">
+
+  <!-- Mobile-First Playbill Shell -->
+  <div class="w-full max-w-md min-h-screen bg-[#FDFBF7] shadow-2xl relative flex flex-col pb-20 overflow-x-hidden">
+
+    <!-- =========================================================
+         AUTHENTIC PLAYBILL HEADER BAR
+         ========================================================= -->
+    <header class="sticky top-0 z-40 shadow-md">
+      <div class="bg-[#FFD200] text-black px-4 py-2 flex items-center justify-between border-b-2 border-black">
+        <div class="flex flex-col leading-none">
+          <span class="font-playbill text-3xl font-bold tracking-widest leading-none">PLAYBILL</span>
+          <span class="text-[9px] font-bold tracking-[0.18em] uppercase mt-0.5 text-neutral-900">THE LIVING ROOM THEATRE • WORLD PREMIERE</span>
+        </div>
+        <div class="text-right leading-tight">
+          <span class="inline-block bg-black text-[#FFD200] text-[9px] font-extrabold px-2 py-0.5 rounded-sm uppercase tracking-wider">60-Min Epic</span>
+          <div class="text-[10px] font-bold text-black mt-0.5">2 ACTS • 15 SONGS</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         MAIN CONTENT (7 PLAYBILL PAGES)
+         ========================================================= -->
+    <main class="flex-1">
+
+      <!-- ==================== PAGE 1: COVER ==================== -->
+      <section id="page-cover" class="page-panel active">
+        <div class="bg-gradient-to-b from-[#1a0505] via-[#3a0404] to-[#120404] text-white px-5 pt-6 pb-7 relative overflow-hidden border-b-4 border-[#FFD200]">
+          <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-80 h-80 bg-[#FFD200]/15 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 text-center">
+            <p class="text-[#FFD200] text-[10px] font-extrabold tracking-[0.25em] uppercase mb-1.5">
+              The Living Room Theatre Presents
+            </p>
+            <h1 class="font-serif-stage text-4xl font-extrabold tracking-tight text-white drop-shadow-md leading-tight">
+              THE GOLDEN<br />
+              <span class="text-[#FFD200]">LAMP CAPER</span>
+            </h1>
+            <p class="mt-2 text-xs italic text-amber-100/90 font-serif-stage">
+              A Ridiculously Epic Mashup Musical
+            </p>
+
+            <!-- Custom Inline SVG Poster Art -->
+            <div class="my-4 flex justify-center">
+              <svg viewBox="0 0 300 168" class="w-full max-w-[260px] drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="150" cy="84" r="74" fill="#1E1B4B" stroke="#FFD200" stroke-width="3" />
+                <circle cx="150" cy="84" r="68" fill="none" stroke="#FFD200" stroke-width="1" stroke-dasharray="4 4" opacity="0.6" />
+                <circle cx="102" cy="44" r="2" fill="#FFD200" />
+                <circle cx="204" cy="40" r="2.5" fill="#FFF" />
+                <circle cx="212" cy="68" r="1.5" fill="#FFD200" />
+                <path d="M80 116 Q97 106 114 116 T148 116 T182 116 T216 116 L216 134 Q150 165 84 134 Z" fill="#0284C7" opacity="0.85" />
+                <path d="M98 112 L202 112 L190 128 L110 128 Z" fill="#581C87" stroke="#FFD200" stroke-width="2" />
+                <rect x="115" y="96" width="70" height="16" rx="3" fill="#FDFBF7" />
+                <rect x="125" y="78" width="12" height="18" fill="#DC2626" />
+                <rect x="125" y="82" width="12" height="4" fill="#FFD200" />
+                <rect x="163" y="78" width="12" height="18" fill="#DC2626" />
+                <rect x="163" y="82" width="12" height="4" fill="#FFD200" />
+                <ellipse cx="150" cy="62" rx="22" ry="11" fill="#FFD200" stroke="#B45309" stroke-width="2" />
+                <path d="M170 60 Q185 49 182 42 Q174 50 168 56 Z" fill="#FFD200" />
+                <rect x="140" y="28" width="20" height="20" rx="2" fill="#111827" stroke="#FFD200" stroke-width="1.5" />
+                <rect x="133" y="46" width="34" height="5" rx="2" fill="#111827" stroke="#FFD200" stroke-width="1.5" />
+                <rect x="140" y="41" width="20" height="4" fill="#DC2626" />
+                <rect x="72" y="135" width="156" height="22" rx="4" fill="#FFD200" stroke="#000" stroke-width="1.5" />
+                <text x="150" y="150" text-anchor="middle" font-family="Oswald, sans-serif" font-size="10.5" font-weight="700" fill="#000" letter-spacing="1">ZUKO • ZAYDEN • DAD</text>
+              </svg>
+            </div>
+
+            <div class="bg-black/55 border border-[#FFD200]/40 rounded-xl px-4 py-3 mb-4 space-y-1">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-[#FFD200] font-bold">Starring</p>
+              <p class="font-playbill text-2xl tracking-wider text-white">ZUKO &amp; ZAYDEN</p>
+              <p class="text-xs text-red-300 font-semibold">With Special Villain Cameos by DAD</p>
+              <p class="text-[11px] text-neutral-300 pt-1 border-t border-white/10">Runtime: ~60 Minutes + Interactive Intermission</p>
+            </div>
+
+            <!-- Quick-Start Buttons -->
+            <div class="space-y-2.5">
+              <button onclick="jumpToScene(1)" class="w-full bg-[#FFD200] hover:bg-amber-300 active:scale-[0.98] transition text-black font-extrabold py-3.5 px-5 rounded-xl shadow-lg flex items-center justify-center gap-2 text-sm uppercase tracking-wider">
+                <span>🎬 Start Act I (Scene 1)</span>
+              </button>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="switchPage('songs')" class="bg-white/10 hover:bg-white/20 active:scale-[0.98] transition text-white font-bold py-2.5 px-3 rounded-xl text-xs border border-white/15">
+                  🎵 Browse 15 Songs
+                </button>
+                <button onclick="switchPage('cast')" class="bg-white/10 hover:bg-white/20 active:scale-[0.98] transition text-white font-bold py-2.5 px-3 rounded-xl text-xs border border-white/15">
+                  ⭐ Meet the Cast
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Program Note -->
+        <div class="p-5 space-y-4">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-amber-200/80">
+            <h2 class="font-serif-stage text-lg font-bold text-[#8B0000] border-b border-amber-200 pb-1.5 mb-2">
+              Director’s Note
+            </h2>
+            <p class="text-xs sm:text-sm text-neutral-700 leading-relaxed">
+              Welcome to the most chaotic crossover in Broadway history! Combining <em>Seussical</em>, <em>Anything Goes</em>, <em>Charlie and the Chocolate Factory</em>, <em>Oliver!</em>, <em>A Christmas Story</em>, <em>Holiday Inn</em>, <em>Aladdin</em>, and <em>The Lion King</em>, this 20-scene, 15-song spectacle is designed for Zuko and Zayden to act, sing, and switch hats at supersonic speed—while Dad pops in as four ridiculously dramatic villains.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 2: CAST & CHARACTERS ==================== -->
+      <section id="page-cast" class="page-panel p-4 space-y-5">
+        <div class="text-center border-b-2 border-black pb-2.5">
+          <p class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#8B0000]">Playbill Presents</p>
+          <h2 class="font-serif-stage text-2xl font-extrabold text-black">WHO’S WHO IN THE CAST</h2>
+        </div>
+
+        <!-- ZUKO -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border-l-4 border-blue-600 border border-neutral-200">
+          <div class="flex items-center justify-between mb-1.5">
+            <div>
+              <h3 class="font-playbill text-2xl font-bold text-black">ZUKO</h3>
+              <p class="text-[11px] font-bold text-blue-700">Leading Man • Master of Quick-Changes</p>
+            </div>
+            <div class="w-11 h-11 rounded-full bg-blue-600 text-white font-playbill text-lg font-bold flex items-center justify-center border-2 border-black">Z1</div>
+          </div>
+          <p class="text-xs sm:text-sm text-neutral-700 leading-relaxed">
+            A veteran of <em>Seussical</em>, <em>Anything Goes</em>, <em>Charlie and the Chocolate Factory</em>, <em>Oliver!</em>, and <em>A Christmas Story</em>, Zuko returns to the Living Room Theatre playing five iconic roles at once. Critics praise his dramatic gasps, heroic speeches, and ability to switch from a polite London orphan to a roaring lion cub in under 2 seconds.
+          </p>
+        </div>
+
+        <!-- ZAYDEN -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border-l-4 border-emerald-600 border border-neutral-200">
+          <div class="flex items-center justify-between mb-1.5">
+            <div>
+              <h3 class="font-playbill text-2xl font-bold text-black">ZAYDEN</h3>
+              <p class="text-[11px] font-bold text-emerald-700">Showstopper • Comedy &amp; Tap Virtuoso</p>
+            </div>
+            <div class="w-11 h-11 rounded-full bg-emerald-600 text-white font-playbill text-lg font-bold flex items-center justify-center border-2 border-black">Z2</div>
+          </div>
+          <p class="text-xs sm:text-sm text-neutral-700 leading-relaxed">
+            Fresh off scene-stealing performances across all five family favorites, Zayden brings boundless energy, lightning-fast comedic timing, and unstoppable jazz hands. Whether he’s popping out of a Leg-Lamp as a Genie or tap-dancing on a cruise ship deck, Zayden never misses a cue (or a snack break).
+          </p>
+        </div>
+
+        <!-- DAD -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border-l-4 border-red-700 border border-neutral-200">
+          <div class="flex items-center justify-between mb-1.5">
+            <div>
+              <h3 class="font-playbill text-2xl font-bold text-black">DAD <span class="text-xs text-red-700">(Special Guest Villain)</span></h3>
+              <p class="text-[11px] font-bold text-red-700">Four Menacingly Silly Cameos</p>
+            </div>
+            <div class="w-11 h-11 rounded-full bg-red-700 text-[#FFD200] font-playbill text-lg font-bold flex items-center justify-center border-2 border-black">DAD</div>
+          </div>
+          <p class="text-xs sm:text-sm text-neutral-700 leading-relaxed">
+            Making four dramatic appearances from the comfort of the nearest armchair, Dad specializes in evil laughs, overly strict bedtime decrees, and demanding to know who touched the thermostat. He has been nominated for a Tony Award for "Best Villainous Eyebrow Raise."
+          </p>
+        </div>
+
+        <!-- CHARACTER DOUBLING ROSTER -->
+        <div class="bg-neutral-900 text-white rounded-2xl p-4 shadow-md space-y-3">
+          <h3 class="font-serif-stage text-lg font-bold text-[#FFD200] border-b border-white/15 pb-1.5">
+            Character Doubling Roster
+          </h3>
+          <div class="space-y-2.5 text-xs">
+            <div>
+              <span class="inline-block bg-blue-600 text-white font-bold px-2 py-0.5 rounded uppercase text-[10px] mb-1">Zuko Plays</span>
+              <ul class="list-disc list-inside text-neutral-200 space-y-0.5">
+                <li><strong>Oliver Twist</strong> — Street-smart stowaway searching for the Golden Lamp</li>
+                <li><strong>Horton the First Mate</strong> — Loyal sailor who hears a Who on deck</li>
+                <li><strong>Ralphie the Lookout</strong> — Obsessed with his Red Ryder telescope</li>
+                <li><strong>Simba-Boy</strong> — Overly dramatic future Captain of the ship</li>
+                <li><strong>Willy Wonka’s Apprentice</strong> — Keeper of the Golden Chocolate Blueprint</li>
+              </ul>
+            </div>
+            <div>
+              <span class="inline-block bg-emerald-600 text-white font-bold px-2 py-0.5 rounded uppercase text-[10px] mb-1">Zayden Plays</span>
+              <ul class="list-disc list-inside text-neutral-200 space-y-0.5">
+                <li><strong>Charlie Bucket</strong> — Lucky Golden Ticket winner &amp; master strategist</li>
+                <li><strong>Genie-in-a-Hat</strong> — Magical, wisecracking spirit of the Major Award Lamp</li>
+                <li><strong>Cat-in-the-Tuxedo</strong> — Chaotic emcee of the S.S. American</li>
+                <li><strong>Timon-Tap-Dancer</strong> — Fast-talking jungle percussionist</li>
+                <li><strong>Oompa-Captain</strong> — Chief choreographer of the chocolate engine room</li>
+              </ul>
+            </div>
+            <div>
+              <span class="inline-block bg-red-700 text-[#FFD200] font-bold px-2 py-0.5 rounded uppercase text-[10px] mb-1">Dad’s 4 Villain Cameos</span>
+              <ul class="list-disc list-inside text-neutral-200 space-y-0.5">
+                <li><strong>Captain Scar-Fagin</strong> (Scene 4) — Evil ticket-inspector &amp; snack thief</li>
+                <li><strong>Grand Vizier Jafar-Scrooge</strong> (Scene 9) — Master of the Storm &amp; Curfew</li>
+                <li><strong>King Dad-afar</strong> (Scene 15) — Ruler of the Forbidden Homework Island</li>
+                <li><strong>Admiral Grump</strong> (Scene 18) — Final Boss of the Holiday Ballroom</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 3: ACTS & SCENES ==================== -->
+      <section id="page-acts" class="page-panel p-4 space-y-5">
+        <div class="text-center border-b-2 border-black pb-2.5">
+          <p class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#8B0000]">Synopsis of Scenes</p>
+          <h2 class="font-serif-stage text-2xl font-extrabold text-black">ACTS &amp; SCENES</h2>
+          <p class="text-xs text-neutral-500 mt-0.5">Tap any scene to jump right into the Script!</p>
+        </div>
+
+        <div id="acts-list-container" class="space-y-5"></div>
+      </section>
+
+      <!-- ==================== PAGE 4: MUSICAL NUMBERS ==================== -->
+      <section id="page-songs" class="page-panel p-4 space-y-5">
+        <div class="text-center border-b-2 border-black pb-2.5">
+          <p class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#8B0000]">Score &amp; Karaoke</p>
+          <h2 class="font-serif-stage text-2xl font-extrabold text-black">MUSICAL NUMBERS</h2>
+          <p class="text-xs text-neutral-500 mt-0.5">15 Original Parody Songs • Word-by-Word Karaoke</p>
+        </div>
+
+        <div id="songs-directory-container" class="space-y-5"></div>
+      </section>
+
+      <!-- ==================== PAGE 5: SCRIPT & KARAOKE ==================== -->
+      <section id="page-script" class="page-panel">
+        <!-- Sticky Controls: Role Highlighter + Scene Dropdown -->
+        <div class="sticky top-[52px] z-30 bg-[#FDFBF7]/95 backdrop-blur-md border-b border-amber-300 px-3 py-2.5 shadow-sm space-y-2">
+          <!-- Role Highlighter -->
+          <div class="grid grid-cols-4 gap-1.5">
+            <button onclick="setRoleFilter('all')" id="rf-all" class="py-1.5 rounded-lg text-[11px] font-extrabold bg-black text-[#FFD200] transition">ALL</button>
+            <button onclick="setRoleFilter('zuko')" id="rf-zuko" class="py-1.5 rounded-lg text-[11px] font-extrabold bg-blue-100 text-blue-900 border border-blue-300 transition">ZUKO</button>
+            <button onclick="setRoleFilter('zayden')" id="rf-zayden" class="py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300 transition">ZAYDEN</button>
+            <button onclick="setRoleFilter('dad')" id="rf-dad" class="py-1.5 rounded-lg text-[11px] font-extrabold bg-red-100 text-red-900 border border-red-300 transition">DAD</button>
+          </div>
+          <!-- Scene Selector Dropdown -->
+          <div class="flex items-center gap-2">
+            <select id="scene-select" onchange="jumpToScene(this.value)" class="flex-1 bg-white border border-neutral-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-neutral-900 focus:outline-none focus:border-black">
+            </select>
+          </div>
+        </div>
+
+        <!-- Active Scene / Intermission Container -->
+        <div id="active-scene-container" class="p-4 space-y-4"></div>
+      </section>
+
+      <!-- ==================== PAGE 6: PLAYBILL ADS & REVIEWS ==================== -->
+      <section id="page-ads" class="page-panel p-4 space-y-5">
+        <div class="text-center border-b-2 border-black pb-2.5">
+          <p class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#8B0000]">Sponsors &amp; Press</p>
+          <h2 class="font-serif-stage text-2xl font-extrabold text-black">PLAYBILL ADS &amp; REVIEWS</h2>
+        </div>
+
+        <!-- Fake Ads -->
+        <div class="space-y-4">
+          <div class="bg-gradient-to-br from-purple-900 to-indigo-950 text-white rounded-2xl p-4 border-2 border-[#FFD200] shadow-md">
+            <div class="text-[10px] font-extrabold uppercase tracking-widest text-[#FFD200]">Official Dental Sponsor</div>
+            <h3 class="font-serif-stage text-xl font-bold mt-0.5">Wonka’s Everlasting Gobstopper Dental Insurance</h3>
+            <p class="text-xs text-purple-100 mt-1.5">Chewed a Three-Course-Dinner Gum and turned into a giant blueberry? Cracked a molar on an Everlasting Gobstopper? We cover 100% of Oompa-Loompa emergency extractions!</p>
+            <div class="mt-2.5 text-[10px] font-bold text-[#FFD200]">CALL 1-800-PURE-CAVITY • NO OOMPA CO-PAYS!</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-sky-900 text-white rounded-2xl p-3.5 border border-sky-400 shadow-sm">
+              <div class="text-[9px] font-bold uppercase text-sky-300">Luxury Travel</div>
+              <h4 class="font-serif-stage text-sm font-bold mt-0.5">S.S. American Cruises</h4>
+              <p class="text-[11px] text-sky-100 mt-1">“Now 98% Stowaway-Free! Complimentary tap shoes in every cabin.”</p>
+            </div>
+            <div class="bg-emerald-900 text-white rounded-2xl p-3.5 border border-emerald-400 shadow-sm">
+              <div class="text-[9px] font-bold uppercase text-emerald-300">Real Estate</div>
+              <h4 class="font-serif-stage text-sm font-bold mt-0.5">Whoville Realty</h4>
+              <p class="text-[11px] text-emerald-100 mt-1">“Cozy Tiny Homes on a Dust Speck! Great views of Horton’s trunk.”</p>
+            </div>
+          </div>
+
+          <div class="bg-[#1c0a0a] text-white rounded-2xl p-4 border-2 border-red-700 shadow-md">
+            <div class="text-[10px] font-extrabold uppercase tracking-widest text-red-400">Legal Services</div>
+            <h3 class="font-serif-stage text-lg font-bold mt-0.5">Law Offices of Grump, Scar &amp; Jafar (Dad, Esq.)</h3>
+            <p class="text-xs text-neutral-300 mt-1">“Enforcing Bedtime Since Forever.” Specializing in Thermostat Defense, Missing Snack Investigations, and Dramatic Evil Laughs.</p>
+          </div>
+
+          <div class="bg-amber-100 text-neutral-900 rounded-2xl p-3.5 border-2 border-dashed border-amber-700">
+            <h4 class="font-playbill text-base font-bold uppercase">Ralphie’s Red Ryder Safety Goggles™</h4>
+            <p class="text-xs text-neutral-800 mt-0.5">Because someone is DEFINITELY going to tell you that you’ll shoot your eye out. Shatterproof, icicle-resistant, and Broadway-approved!</p>
+          </div>
+        </div>
+
+        <!-- Rave Reviews -->
+        <div class="space-y-3 pt-2">
+          <h3 class="font-serif-stage text-xl font-bold text-[#8B0000]">★★★★★ Rave Reviews</h3>
+          <div class="bg-white rounded-xl p-3.5 border border-neutral-200 shadow-sm">
+            <p class="font-serif-stage italic text-xs sm:text-sm text-neutral-800">“An hour-long triumph of pure imagination and brotherly chaos! Zuko and Zayden deserve a standing ovation—and a nap.”</p>
+            <p class="text-[10px] font-extrabold text-[#8B0000] uppercase mt-1.5">— The New York Times</p>
+          </div>
+          <div class="bg-white rounded-xl p-3.5 border border-neutral-200 shadow-sm">
+            <p class="font-serif-stage italic text-xs sm:text-sm text-neutral-800">“Dad’s four villain cameos are menacingly hilarious. His performance as Admiral Grump brought the house down!”</p>
+            <p class="text-[10px] font-extrabold text-neutral-600 uppercase mt-1.5">— Variety</p>
+          </div>
+          <div class="bg-white rounded-xl p-3.5 border border-neutral-200 shadow-sm">
+            <p class="font-serif-stage italic text-xs sm:text-sm text-neutral-800">“15 showstopping songs, one glowing Leg-Lamp, and zero dull moments. The hottest ticket in the Living Room!”</p>
+            <p class="text-[10px] font-extrabold text-blue-800 uppercase mt-1.5">— BroadwayWorld</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 7: THE SURPRISE! ==================== -->
+      <section id="page-surprise" class="page-panel bg-[#0F111A] text-white min-h-[calc(100vh-120px)] flex flex-col justify-between p-4 relative overflow-hidden">
+        <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+        <div id="curtain-stage" class="relative w-full rounded-2xl overflow-hidden border-2 border-[#FFD200]/60 shadow-2xl min-h-[430px] flex items-center justify-center bg-gradient-to-b from-[#1e1b4b] via-[#111827] to-black my-auto">
+          <!-- Golden Ticket Behind Curtains -->
+          <div class="p-5 w-full text-center relative z-10">
+            <p class="text-[#FFD200] text-xs font-extrabold tracking-[0.25em] uppercase mb-2">★ Standing Ovation! ★</p>
+            <div class="golden-ticket text-black rounded-2xl p-5 shadow-2xl border-4 border-amber-900/60">
+              <div class="border-2 border-dashed border-amber-950/50 rounded-xl p-4">
+                <div class="text-[10px] font-extrabold uppercase tracking-[0.25em] text-amber-950">Official Golden Ticket</div>
+                <h3 id="surprise-title-display" class="font-playbill text-2xl font-bold text-black mt-1 leading-tight">
+                  ONE REAL-WORLD BROADWAY / THEATER OUTING!
+                </h3>
+                <div class="w-16 h-0.5 bg-black/40 mx-auto my-2.5"></div>
+                <p id="surprise-desc-display" class="text-xs sm:text-sm font-semibold text-neutral-900 leading-relaxed">
+                  Good for One Real-World Broadway/Theater Outing OR Ultimate Musical Movie Marathon + Unlimited Snacks — Redeemable Anytime with Dad!
+                </p>
+                <div class="mt-4 pt-2.5 border-t border-black/20 flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-amber-950">
+                  <span>ADMIT: ZUKO &amp; ZAYDEN</span>
+                  <span id="surprise-date-display">REDEEM ANYTIME</span>
+                </div>
+              </div>
+            </div>
+            <button onclick="replayFanfareAndConfetti()" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#FFD200] bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full transition">
+              🎉 Encore Confetti!
+            </button>
+          </div>
+
+          <!-- Velvet Curtains -->
+          <div class="curtain-left absolute inset-y-0 left-0 w-1/2 z-20 border-r-2 border-[#FFD200]/40"></div>
+          <div class="curtain-right absolute inset-y-0 right-0 w-1/2 z-20 border-l-2 border-[#FFD200]/40"></div>
+
+          <!-- Prompt Overlay -->
+          <div id="curtain-prompt" class="absolute inset-0 z-30 flex flex-col items-center justify-center p-6 text-center bg-black/40 transition-opacity duration-500">
+            <div class="bg-black/80 border-2 border-[#FFD200] rounded-2xl p-6 shadow-2xl max-w-xs">
+              <p class="text-[#FFD200] text-[10px] font-extrabold tracking-[0.25em] uppercase">Back Cover Reveal</p>
+              <h2 class="font-serif-stage text-2xl font-extrabold text-white mt-1 leading-tight">THE REAL-WORLD SURPRISE</h2>
+              <p class="text-xs text-neutral-300 mt-2 mb-5">Tap below to part the velvet curtains and claim your Golden Ticket!</p>
+              <button onclick="openCurtain()" class="w-full bg-[#FFD200] hover:bg-amber-300 active:scale-95 transition text-black font-extrabold py-3.5 px-5 rounded-xl shadow-lg text-sm uppercase tracking-wider">
+                ✨ Part The Curtains ✨
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 text-center">
+          <button onclick="openParentModal()" class="text-[11px] text-neutral-500 hover:text-neutral-300 underline underline-offset-2">
+            Customize Surprise (Parent Mode)
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- =========================================================
+         STICKY 7-PAGE PLAYBILL BOTTOM NAVIGATOR
+         ========================================================= -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-neutral-950 border-t border-neutral-800 z-40 px-1 py-1.5">
+      <div class="flex items-center justify-between overflow-x-auto no-scrollbar gap-0.5">
+        <button onclick="switchPage('cover')" id="nav-cover" class="nav-btn flex-1 min-w-[54px] flex flex-col items-center py-1 rounded-lg text-[#FFD200]">
+          <span class="text-base leading-none">🎭</span><span class="text-[9px] font-bold mt-1">Cover</span>
+        </button>
+        <button onclick="switchPage('cast')" id="nav-cast" class="nav-btn flex-1 min-w-[54px] flex flex-col items-center py-1 rounded-lg text-neutral-400">
+          <span class="text-base leading-none">⭐</span><span class="text-[9px] font-bold mt-1">Cast</span>
+        </button>
+        <button onclick="switchPage('acts')" id="nav-acts" class="nav-btn flex-1 min-w-[54px] flex flex-col items-center py-1 rounded-lg text-neutral-400">
+          <span class="text-base leading-none">📖</span><span class="text-[9px] font-bold mt-1">Acts</span>
+        </button>
+        <button onclick="switchPage('songs')" id="nav-songs" class="nav-btn flex-1 min-w-[54px] flex flex-col items-center py-1 rounded-lg text-neutral-400">
+          <span class="text-base leading-none">🎵</span><span class="text-[9px] font-bold mt-1">Songs</span>
+        </button>
+        <button onclick="switchPage('script')" id="nav-script" class="nav-btn flex-1 min-w-[54px] flex flex-col items-center py-1 rounded-lg text-neutral-400">
+          <span class="text-base leading-none">📜</span><span class="text-[9px] font-bold mt-1">Script</span>
+        </button>
+        <button onclick="switchPage('ads')" id="nav-ads" class="nav-btn flex-1 min-w-[54px] flex flex-col items-center py-1 rounded-lg text-neutral-400">
+          <span class="text-base leading-none">📰</span><span class="text-[9px] font-bold mt-1">Ads</span>
+        </button>
+        <button onclick="switchPage('surprise')" id="nav-surprise" class="nav-btn flex-1 min-w-[54px] flex flex-col items-center py-1 rounded-lg text-neutral-400">
+          <span class="text-base leading-none">🎟️</span><span class="text-[9px] font-bold mt-1">Gift!</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- =========================================================
+         PARENT MODE MODAL
+         ========================================================= -->
+    <div id="parent-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+      <div class="bg-neutral-900 border border-neutral-700 text-white rounded-2xl p-5 w-full max-w-sm shadow-2xl space-y-4">
+        <div class="flex items-center justify-between border-b border-neutral-800 pb-2">
+          <h3 class="font-bold text-sm text-[#FFD200]">Parent Mode: Edit Golden Ticket</h3>
+          <button onclick="closeParentModal()" class="text-neutral-400 hover:text-white text-xl leading-none">&times;</button>
+        </div>
+        <div class="space-y-3 text-left">
+          <div>
+            <label class="block text-[10px] font-bold text-neutral-300 uppercase mb-1">Voucher Title</label>
+            <input id="edit-surprise-title" type="text" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-neutral-300 uppercase mb-1">Description</label>
+            <textarea id="edit-surprise-desc" rows="3" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white"></textarea>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-neutral-300 uppercase mb-1">Redemption Note</label>
+            <input id="edit-surprise-date" type="text" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white" />
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="resetSurpriseConfig()" class="px-3 py-2 rounded-xl bg-neutral-800 text-neutral-300 text-xs font-bold">Reset</button>
+          <button onclick="saveSurpriseConfig()" class="flex-1 py-2 rounded-xl bg-[#FFD200] text-black text-xs font-extrabold uppercase">Save</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: 20 SCENES, 15 WORD-BY-WORD KARAOKE SONGS,
+       INTERMISSION TIMER/TRIVIA & WEB AUDIO SYNTHESIZER
+       ========================================================= -->
+  <script>
+    const DEFAULT_SURPRISE_CONFIG = {
+      title: "ONE REAL-WORLD BROADWAY / THEATER OUTING!",
+      desc: "Good for One Real-World Broadway/Theater Outing OR Ultimate Musical Movie Marathon + Unlimited Snacks — Redeemable Anytime with Dad!",
+      date: "REDEEM ANYTIME"
+    };
+
+    const midiToFreq = (m) => 440 * Math.pow(2, (m - 69) / 12);
+
+    /* =========================================================================
+       1. 15 FULL KARAOKE SONGS (8 in Act I, 7 in Act II)
+       ========================================================================= */
+    const SONGS = [
+      {
+        id: 0, sceneId: 1, act: 1,
+        title: "Consider the Wonka-Whos",
+        modeledOn: "Consider Yourself / Oh, the Thinks You Can Think",
+        singer: "ZUKO & ZAYDEN", bpm: 124,
+        chords: [[60,64,67],[65,69,72],[67,71,74],[60,64,67]],
+        bass: [48,53,55,48],
+        melody: [72,76,79,76, 77,74,72,69, 74,71,67,71, 72,76,72,0],
+        lyrics: [
+          { s: "ZUKO", text: "Consider yourself aboard! Consider yourself part of the crew!" },
+          { s: "ZAYDEN", text: "Oh the thinks you can think when a Wonka ship sails out of view!" },
+          { s: "ZUKO", text: "We’ve got London street urchins and Whos on a tiny dust speck!" },
+          { s: "ZAYDEN", text: "And a golden leg-lamp glowing bright on the promenade deck!" },
+          { s: "BOTH", text: "Consider the Wonka-Whos! We’re mixing up every great show!" },
+          { s: "ZUKO", text: "Grab a top hat, a flat cap, and pack up your tap shoes to go!" },
+          { s: "ZAYDEN", text: "If a villain shows up, we will out-sing him right on the spot!" },
+          { s: "BOTH", text: "Consider yourself in the greatest mashup we’ve got!" }
+        ]
+      },
+      {
+        id: 1, sceneId: 2, act: 1,
+        title: "Pure Chaos & Sugar",
+        modeledOn: "The Candy Man / Pure Imagination",
+        singer: "ZUKO & ZAYDEN", bpm: 112,
+        chords: [[65,69,72],[62,65,69],[67,70,74],[60,64,67]],
+        bass: [53,50,55,48],
+        melody: [72,77,76,74, 72,69,65,0, 74,79,77,74, 76,72,67,0],
+        lyrics: [
+          { s: "ZUKO", text: "Come with me and you’ll be in a world of pure chocolate commotion!" },
+          { s: "ZAYDEN", text: "Who can take a cruise ship and sail it on a fudge-filled ocean?" },
+          { s: "ZUKO", text: "The Wonka Apprentice can! Mixing sugar with a Broadway beat!" },
+          { s: "ZAYDEN", text: "Charlie Bucket’s got the Golden Ticket and a front-row seat!" },
+          { s: "BOTH", text: "If you want to view paradise, simply look at the candy vault!" },
+          { s: "ZUKO", text: "If the chocolate pipe explodes, I swear it is not my fault!" },
+          { s: "ZAYDEN", text: "Pure chaos and sugar, swirling up to the ceiling high!" },
+          { s: "BOTH", text: "We’re sailing to Broadway on a river of marshmallow pie!" }
+        ]
+      },
+      {
+        id: 2, sceneId: 3, act: 1,
+        title: "All Aboard, Anything Floats!",
+        modeledOn: "Anything Goes",
+        singer: "ZAYDEN & ZUKO", bpm: 132,
+        chords: [[60,64,67],[69,72,76],[62,65,69],[67,71,74]],
+        bass: [48,45,50,55],
+        melody: [72,74,76,79, 76,72,69,0, 74,76,77,81, 79,74,71,0],
+        lyrics: [
+          { s: "ZAYDEN", text: "In olden days a glimpse of a lion on a boat was crazy!" },
+          { s: "ZUKO", text: "Now heaven knows, on the S.S. American, ANYTHING FLOATS!" },
+          { s: "ZAYDEN", text: "A Cat in a Tuxedo tapping right across the captain’s chair!" },
+          { s: "ZUKO", text: "Horton’s steering with his ears while candy flies through the air!" },
+          { s: "BOTH", text: "The world has gone mad today and good’s bad today!" },
+          { s: "ZAYDEN", text: "Stowaways are dancing while the orchestra plays!" },
+          { s: "ZUKO", text: "So grab your life vest, brother, and belt out the highest notes!" },
+          { s: "BOTH", text: "All aboard the crazy cruise where ANYTHING FLOATS!" }
+        ]
+      },
+      {
+        id: 3, sceneId: 4, act: 1,
+        title: "Be Prepared to Pay the Fare",
+        modeledOn: "Be Prepared (Dad's Villain Cameo #1)",
+        singer: "DAD (Scar-Fagin)", bpm: 116,
+        chords: [[62,65,69],[62,65,69],[67,70,74],[69,73,76]],
+        bass: [50,50,55,45],
+        melody: [74,74,77,74, 73,69,74,0, 79,77,74,70, 73,76,73,0],
+        lyrics: [
+          { s: "DAD", text: "I know that your powers of packing are as wet as a soggy bun!" },
+          { s: "DAD", text: "I’m Captain Scar-Fagin, and I’m here to cancel all your fun!" },
+          { s: "DAD", text: "You snuck on my boat without tickets! You left all your shoes in the hall!" },
+          { s: "DAD", text: "So hand over Wonka’s Golden Lamp before I confiscate it all!" },
+          { s: "DAD", text: "Yes, my teeth and ambitions are bared! BE PREPARED!" },
+          { s: "ZUKO", text: "Whoa, Dad—I mean Captain—that evil laugh is really loud!" },
+          { s: "ZAYDEN", text: "We’re not paying double fare, we’ll vanish in the crowd!" },
+          { s: "DAD", text: "No snacks after eight! Bedtime is declared! BE PREPARED!" }
+        ]
+      },
+      {
+        id: 4, sceneId: 5, act: 1,
+        title: "You Ain't Never Had a Co-Star Like Me",
+        modeledOn: "Friend Like Me",
+        singer: "ZAYDEN (Genie-in-a-Hat)", bpm: 126,
+        chords: [[62,65,69],[69,73,76],[67,70,74],[69,73,76]],
+        bass: [50,45,55,45],
+        melody: [74,77,81,77, 76,73,69,0, 79,74,70,74, 81,76,73,0],
+        lyrics: [
+          { s: "ZAYDEN", text: "Well, Ali Baba had them forty thieves, and Ralphie had a lamp!" },
+          { s: "ZAYDEN", text: "But brother, you’re in luck ’cause I’m the Broadway magic champ!" },
+          { s: "ZAYDEN", text: "Rub the Major Award and watch me pop out with a jazz-hand spin!" },
+          { s: "ZUKO", text: "Wait a second, Genie—can you help us make the villains lose and win?" },
+          { s: "ZAYDEN", text: "Can your co-star do this? Can your co-star do that?" },
+          { s: "ZAYDEN", text: "Pull a Gobstopper and a red tap shoe right out of a top hat?!" },
+          { s: "BOTH", text: "Mister Oliver and Horton, you’re in for a spree—" },
+          { s: "ZAYDEN", text: "You ain’t never had a showstopping co-star like ME!" }
+        ]
+      },
+      {
+        id: 5, sceneId: 6, act: 1,
+        title: "Triple-Dog-Dare Tap Showdown",
+        modeledOn: "Shaking the Blues Away",
+        singer: "ZUKO & ZAYDEN", bpm: 136,
+        chords: [[60,64,67],[65,69,72],[67,71,74],[60,64,67]],
+        bass: [48,53,55,48],
+        melody: [76,79,76,72, 77,81,77,74, 79,74,71,74, 72,76,72,0],
+        lyrics: [
+          { s: "ZUKO", text: "I triple-dog-dare you to step onto the ballroom floor!" },
+          { s: "ZAYDEN", text: "Put on your shiny tap shoes and let’s settle up the score!" },
+          { s: "ZUKO", text: "Shuffling left, shuffling right, don’t get your tongue stuck to a pole!" },
+          { s: "ZAYDEN", text: "Timon-Tap-Dancer’s got the rhythm deep down in his soul!" },
+          { s: "BOTH", text: "Tap, tap, tap! We’re shaking the villains away!" },
+          { s: "ZUKO", text: "Click your heels three times and watch the pirates run astray!" },
+          { s: "ZAYDEN", text: "Faster now! Spin around! Give the audience a grin!" },
+          { s: "BOTH", text: "It’s a Triple-Dog-Dare Tap Showdown and the brothers always win!" }
+        ]
+      },
+      {
+        id: 6, sceneId: 7, act: 1,
+        title: "I Just Can't Wait to Be Captain",
+        modeledOn: "I Just Can't Wait to Be King",
+        singer: "ZUKO (Simba-Boy)", bpm: 134,
+        chords: [[62,66,69],[67,71,74],[69,73,76],[62,66,69]],
+        bass: [50,55,57,50],
+        melody: [74,74,78,81, 79,78,74,0, 76,76,79,81, 78,74,74,0],
+        lyrics: [
+          { s: "ZUKO", text: "I’m gonna be a mighty Captain, so deckhands all beware!" },
+          { s: "ZAYDEN", text: "Well, I’ve never seen a Captain with chocolate in his hair!" },
+          { s: "ZUKO", text: "No one saying do this! No one saying clean your room!" },
+          { s: "ZUKO", text: "No one saying go to bed before the cannons boom!" },
+          { s: "BOTH", text: "Oh, I just can’t wait to be Captain!" },
+          { s: "ZUKO", text: "Everybody look port! Everybody look starboard!" },
+          { s: "ZAYDEN", text: "Watch out for the iceberg—oh no, steer it harder!" },
+          { s: "BOTH", text: "OH! I JUST CAN’T WAIT TO BE CAPTAIN!" }
+        ]
+      },
+      {
+        id: 7, sceneId: 10, act: 1,
+        title: "One Jump Ahead of the Storm!",
+        modeledOn: "One Jump Ahead (Act I Finale)",
+        singer: "ZUKO & ZAYDEN", bpm: 140,
+        chords: [[64,67,71],[60,64,67],[62,66,69],[67,71,74]],
+        bass: [52,48,50,55],
+        melody: [76,79,76,71, 72,76,72,67, 74,78,74,69, 79,76,71,0],
+        lyrics: [
+          { s: "ZUKO", text: "Gotta keep one jump ahead of Jafar-Scrooge’s storm!" },
+          { s: "ZAYDEN", text: "One swing ahead of the waves, trying to stay dry and warm!" },
+          { s: "ZUKO", text: "Hold onto the Golden Lamp! Don’t drop the Wonka map!" },
+          { s: "ZAYDEN", text: "Grab a lifeboat, Oliver, it’s a giant villain trap!" },
+          { s: "BOTH", text: "One jump ahead of the thunder! One leap ahead of the tide!" },
+          { s: "ZUKO", text: "We’re headed straight for Jungle Island with nowhere left to hide!" },
+          { s: "ZAYDEN", text: "Hang on tight! Act One is ending with a giant splash!" },
+          { s: "BOTH", text: "One jump ahead of the storm—INTERMISSION CRASH!" }
+        ]
+      },
+      {
+        id: 8, sceneId: 11, act: 2,
+        title: "Hakuna Ma-Whoville",
+        modeledOn: "Hakuna Matata",
+        singer: "ZAYDEN & ZUKO", bpm: 128,
+        chords: [[65,69,72],[60,64,67],[67,70,74],[60,64,67]],
+        bass: [53,48,55,48],
+        melody: [77,77,74,72, 76,72,67,0, 74,77,79,77, 76,72,72,0],
+        lyrics: [
+          { s: "ZAYDEN", text: "Hakuna Ma-Whoville! What a wonderful Seussical phrase!" },
+          { s: "ZUKO", text: "Hakuna Ma-Whoville! Ain’t no passing jungle craze!" },
+          { s: "ZAYDEN", text: "It means no worries, even when you’re shipwrecked on a beach!" },
+          { s: "ZUKO", text: "With Truffula trees and coconuts hanging right in reach!" },
+          { s: "BOTH", text: "It’s our problem-free philosophy! Hakuna Ma-Whoville!" },
+          { s: "ZAYDEN", text: "When I was a young Oompa-Captain, I lost my favorite shoe!" },
+          { s: "ZUKO", text: "Now we’ve got to find the Holiday Inn and rescue the crew!" },
+          { s: "BOTH", text: "Hakuna Ma-Whoville! Act Two is starting right now!" }
+        ]
+      },
+      {
+        id: 9, sceneId: 12, act: 2,
+        title: "Happy Holiday Hijinks",
+        modeledOn: "Happy Holiday",
+        singer: "ZUKO & ZAYDEN", bpm: 122,
+        chords: [[60,64,67],[65,69,72],[62,65,69],[67,71,74]],
+        bass: [48,53,50,55],
+        melody: [72,76,79,76, 77,74,72,0, 74,77,81,77, 79,74,71,0],
+        lyrics: [
+          { s: "ZUKO", text: "Happy Holiday! Happy Holiday! Welcome to the jungle inn!" },
+          { s: "ZAYDEN", text: "May the calendar keep bringing us cocoa and a cheeky grin!" },
+          { s: "ZUKO", text: "We’ve got tinsel on the palm trees and snow made out of foam!" },
+          { s: "ZAYDEN", text: "And a giant glowing Leg-Lamp to guide the brothers home!" },
+          { s: "BOTH", text: "Happy Holiday hijinks! Ring the sleigh bells loud and clear!" },
+          { s: "ZUKO", text: "Even if the villains try to wreck our festive cheer!" },
+          { s: "ZAYDEN", text: "Pass the candy canes and turn the spotlight up so bright!" },
+          { s: "BOTH", text: "Happy Holiday! Happy Holiday tonight!" }
+        ]
+      },
+      {
+        id: 10, sceneId: 13, act: 2,
+        title: "Oompa-Loompa Doompety-Oops",
+        modeledOn: "Oompa Loompa",
+        singer: "ZAYDEN (Oompa-Captain)", bpm: 120,
+        chords: [[67,71,74],[60,64,67],[62,66,69],[67,71,74]],
+        bass: [55,48,50,55],
+        melody: [79,79,74,71, 72,76,72,0, 74,74,78,81, 79,74,79,0],
+        lyrics: [
+          { s: "ZAYDEN", text: "Oompa-Loompa doompety-do, I’ve got a silly puzzle for you!" },
+          { s: "ZUKO", text: "Oompa-Loompa doompety-oops, we accidentally fell in the loops!" },
+          { s: "ZAYDEN", text: "What do you get when you push the big red button on the wall?" },
+          { s: "ZUKO", text: "A giant marshmallow avalanche rolling right down the hall!" },
+          { s: "BOTH", text: "If you are wise you’ll listen to me—don’t touch the shiny gear!" },
+          { s: "ZAYDEN", text: "Or you’ll be covered head to toe in chocolate root beer!" },
+          { s: "ZUKO", text: "Okay, okay, I get the point, let’s fix the secret map!" },
+          { s: "BOTH", text: "Oompa-Loompa doompety-do, we’re out of the trap!" }
+        ]
+      },
+      {
+        id: 11, sceneId: 14, act: 2,
+        title: "Prince Oliver the Fabulous",
+        modeledOn: "Prince Ali",
+        singer: "ZAYDEN & ZUKO", bpm: 134,
+        chords: [[60,64,67],[67,71,74],[65,69,72],[67,71,74]],
+        bass: [48,55,53,55],
+        melody: [72,76,79,79, 74,77,79,0, 77,81,84,81, 79,74,71,0],
+        lyrics: [
+          { s: "ZAYDEN", text: "Make way for Prince Oliver! Say hey, it’s Prince Oliver!" },
+          { s: "ZAYDEN", text: "Hey, clear the living room rug, let’s sneak past the guards!" },
+          { s: "ZUKO", text: "Prince Oliver! Fabulous he! Oliver Ababwa!" },
+          { s: "ZAYDEN", text: "He’s got seventy-five golden Gobstoppers and a stack of UNO cards!" },
+          { s: "BOTH", text: "Strong as ten regular boys, definitely!" },
+          { s: "ZAYDEN", text: "He faced the galloping hordes—a hundred bad guys with foam swords!" },
+          { s: "ZUKO", text: "Now open up the castle gates and give us back the lamp!" },
+          { s: "BOTH", text: "Make way for Prince Oliver, the disguise-wearing champ!" }
+        ]
+      },
+      {
+        id: 12, sceneId: 16, act: 2,
+        title: "You'll Shoot Your Eye Out, Villain!",
+        modeledOn: "You're the Top / A Major Award",
+        singer: "ZUKO & ZAYDEN", bpm: 126,
+        chords: [[65,69,72],[67,70,74],[60,64,67],[65,69,72]],
+        bass: [53,55,48,53],
+        melody: [77,74,72,77, 79,74,70,0, 76,72,67,72, 77,81,77,0],
+        lyrics: [
+          { s: "ZUKO", text: "You’re the top! You’re a Major Award! You’re a glowing lamp!" },
+          { s: "ZAYDEN", text: "And we’re escaping right out of King Dad-afar’s homework camp!" },
+          { s: "ZUKO", text: "You’ll shoot your eye out, villain, if you mess with Ralphie’s crew!" },
+          { s: "ZAYDEN", text: "We’ve got safety goggles on and a snowball blaster too!" },
+          { s: "BOTH", text: "It’s FRA-GEE-LAY! That must be Italian for we’re gonna win!" },
+          { s: "ZUKO", text: "We’ve got the Golden Lamp and we’re sprinting back to the Inn!" },
+          { s: "ZAYDEN", text: "Watch out for the icicles! Dodge left and dive right!" },
+          { s: "BOTH", text: "You’ll shoot your eye out, villain—we’re saving Christmas night!" }
+        ]
+      },
+      {
+        id: 13, sceneId: 17, act: 2,
+        title: "A Whole New Mashup World",
+        modeledOn: "A Whole New World",
+        singer: "ZUKO & ZAYDEN", bpm: 102,
+        chords: [[62,66,69],[67,71,74],[69,73,76],[62,66,69]],
+        bass: [50,55,57,50],
+        melody: [78,76,74,71, 74,78,74,0, 76,79,81,79, 78,74,74,0],
+        lyrics: [
+          { s: "ZUKO", text: "I can show you the ship—shining, shimmering, chocolate-coated!" },
+          { s: "ZAYDEN", text: "Tell me, brother, now when did we ever fly a carpet that floated?" },
+          { s: "ZUKO", text: "A whole new mashup world! A dazzling place we never knew!" },
+          { s: "ZAYDEN", text: "Look down at Whoville and the Pride Lands glowing blue!" },
+          { s: "BOTH", text: "A whole new mashup world! Two brothers soaring side by side!" },
+          { s: "ZUKO", text: "No homework, no curfews, just a magic carpet ride!" },
+          { s: "ZAYDEN", text: "Hold onto your top hat, we’re landing at the grand ballroom door!" },
+          { s: "BOTH", text: "A whole new mashup world—let’s hear the audience roar!" }
+        ]
+      },
+      {
+        id: 14, sceneId: 20, act: 2,
+        title: "Circle of Broadway (Mega-Mix Finale)",
+        modeledOn: "Circle of Life / Anything Goes Finale",
+        singer: "ZUKO, ZAYDEN & DAD", bpm: 132,
+        chords: [[60,64,67],[65,69,72],[67,71,74],[60,64,67]],
+        bass: [48,53,55,48],
+        melody: [72,76,79,84, 81,77,72,0, 74,79,83,79, 84,84,84,0],
+        lyrics: [
+          { s: "ZUKO", text: "From the day we stepped onto the rug, blinking in the living room light!" },
+          { s: "ZAYDEN", text: "There is more to sing than can ever be sung on this magical night!" },
+          { s: "DAD", text: "Okay, I admit it—even Admiral Grump loves a showstopping tune!" },
+          { s: "BOTH", text: "It’s the Circle of Broadway! And it moves us all!" },
+          { s: "ZUKO", text: "From Wonka to Oliver, from Simba to the Holiday ball!" },
+          { s: "ZAYDEN", text: "The Golden Lamp is shining! Anything goes and anything snows!" },
+          { s: "DAD", text: "Take a bow, you two stars—and I’ll even let you stay up past bedtime!" },
+          { s: "BOTH", text: "IT’S THE CIRCLE OF BROADWAY! JAZZ HANDS! CURTAIN CLOSE!" }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       2. 20 FULL PLAYABLE SCENES (Act I: 1–10, Act II: 11–20)
+       ========================================================================= */
+    const SCENES = [
+      // --- ACT I ---
+      {
+        id: 1, act: 1, title: "Stowaways on the S.S. American", location: "Upper Deck of the S.S. American",
+        teaser: "Oliver Twist and Charlie Bucket sneak aboard the luxury liner—only to discover Whos on deck.",
+        songId: 0,
+        lines: [
+          { t: "d", text: "Ship’s horn blasts! ZUKO (as Oliver Twist) and ZAYDEN (as Charlie Bucket) tiptoe onto the deck carrying backpacks full of props." },
+          { t: "zuko", c: "OLIVER TWIST", text: "Blimey, Charlie! We actually snuck onto the S.S. American! Please, sir… can we have a first-class cabin?" },
+          { t: "zayden", c: "CHARLIE BUCKET", text: "Shhh! I’ve got my Golden Ticket right here, Oliver! Wait—why is there a giant purple chocolate smokestack on this ship?" },
+          { t: "zuko", c: "HORTON (Quick Hat Swap!)", text: "(Puts on floppy ears) Because Willy Wonka bought the boat! And I just heard a tiny voice coming from that speck of dust on your shoulder!" },
+          { t: "zayden", c: "CAT-IN-THE-TUXEDO", text: "(Spins around with a bow tie) Welcome aboard, boys! Tonight’s cruise has chocolate, magic lamps, and zero boring rules!" },
+          { t: "zuko", c: "OLIVER TWIST", text: "Wait… did you say a MAGIC LAMP? Like, the Golden Major Award Lamp?!" },
+          { t: "zayden", c: "CHARLIE BUCKET", text: "That’s the one! Rumor says whoever holds it controls the whole Broadway mashup! Let’s blend in with the crew!" }
+        ]
+      },
+      {
+        id: 2, act: 1, title: "The Chocolate Engine Room", location: "Below Deck — Wonka's Candy Vault",
+        teaser: "Wonka's Apprentice unveils the Golden Chocolate Blueprint, and sugar chaos erupts.",
+        songId: 1,
+        lines: [
+          { t: "d", text: "ZUKO puts on a purple top hat as WILLY WONKA’S APPRENTICE. ZAYDEN enters wide-eyed as CHARLIE BUCKET." },
+          { t: "zuko", c: "WONKA'S APPRENTICE", text: "Welcome to the Engine Room, Charlie! Strike that, reverse it! Instead of coal, this ship runs on 100% melted fudge!" },
+          { t: "zayden", c: "CHARLIE BUCKET", text: "Whoa! Look at that glowing scroll! Is that the Golden Chocolate Blueprint?!" },
+          { t: "zuko", c: "WONKA'S APPRENTICE", text: "Indeed! And right next to it sits the crate labeled FRA-GEE-LAY. Whatever you do, do NOT press the giant red marshmallow lever." },
+          { t: "d", text: "ZAYDEN immediately leans on the giant red marshmallow lever. A loud WHOOSH echoes!" },
+          { t: "zayden", c: "CHARLIE BUCKET", text: "Oops! Uh… did I just launch five hundred Everlasting Gobstoppers into the ballroom?!" },
+          { t: "zuko", c: "WONKA'S APPRENTICE", text: "Splendid! Nothing says Broadway like pure chaos and sugar! Hit the music!" }
+        ]
+      },
+      {
+        id: 3, act: 1, title: "Anything Floats on the Promenade", location: "The Grand Promenade Deck",
+        teaser: "The Cat-in-the-Tuxedo throws a chaotic bon-voyage party while Ralphie spots trouble.",
+        songId: 2,
+        lines: [
+          { t: "d", text: "ZAYDEN struts out as the CAT-IN-THE-TUXEDO. ZUKO peers through a rolled-up paper telescope as RALPHIE THE LOOKOUT." },
+          { t: "zayden", c: "CAT-IN-THE-TUXEDO", text: "Ladies and gentlemen! Boys and brothers! We are officially sailing toward the Holiday Inn in the Jungle of Nool!" },
+          { t: "zuko", c: "RALPHIE THE LOOKOUT", text: "Hold everything! Through my Official Red Ryder Carbine-Action Telescope, I see a shadowy figure storming up the gangplank!" },
+          { t: "zayden", c: "CAT-IN-THE-TUXEDO", text: "Relax, Ralphie! You’ll shoot your eye out squinting like that! On this ship, anything goes—and anything floats!" },
+          { t: "zuko", c: "RALPHIE THE LOOKOUT", text: "I’m serious! He’s wearing a pirate coat, a scary eyebrow raise, and he’s carrying a clipboard that says BEDTIME INSPECTOR!" },
+          { t: "zayden", c: "CAT-IN-THE-TUXEDO", text: "Yikes! Quick—distract everyone with a 1930s Broadway dance number!" }
+        ]
+      },
+      {
+        id: 4, act: 1, title: "Enter Captain Scar-Fagin!", location: "The Main Gangplank",
+        teaser: "DAD makes his first hilarious villain cameo as Captain Scar-Fagin, demanding tickets and snacks!",
+        hasDad: true, songId: 3,
+        lines: [
+          { t: "d", text: "DRAMATIC THUNDER! DAD enters slowly from the couch, wearing his most menacing villain face as CAPTAIN SCAR-FAGIN." },
+          { t: "dad", c: "CAPTAIN SCAR-FAGIN (DAD)", text: "MWAHAHAHA! Halt, you stowaways! I am Captain Scar-Fagin, ruler of the high seas and enforcer of the snack limit!" },
+          { t: "zuko", c: "OLIVER TWIST", text: "Gasp! It’s Captain Scar-Fagin! Hide the chocolate, Charlie!" },
+          { t: "zayden", c: "CHARLIE BUCKET", text: "Wait a minute… why does Captain Scar-Fagin look suspiciously like our Dad?" },
+          { t: "dad", c: "CAPTAIN SCAR-FAGIN (DAD)", text: "Silence! I am NOT your Dad! I am a terrifying Broadway villain! Now hand over the Golden Lamp and pick up those socks on the deck!" },
+          { t: "zuko", c: "OLIVER TWIST", text: "Never! You’ll have to catch us first!" },
+          { t: "dad", c: "CAPTAIN SCAR-FAGIN (DAD)", text: "Oh, I’m not running—my knees hurt. Instead, I shall sing a menacing villain song! BE PREPARED!" }
+        ]
+      },
+      {
+        id: 5, act: 1, title: "The Major Award Awakens", location: "The Ship's Secret Storage Closet",
+        teaser: "Hiding from Scar-Fagin, Oliver rubs the glowing Leg-Lamp—and unleashes the Genie-in-a-Hat!",
+        songId: 4,
+        lines: [
+          { t: "d", text: "ZUKO (as Oliver) dives behind a chair holding an imaginary glowing Leg-Lamp. ZAYDEN crouches down, ready to pop up." },
+          { t: "zuko", c: "OLIVER TWIST", text: "Phew! We escaped Captain Scar-Fagin! Man, this Major Award Lamp is dusty. Let me polish it off…" },
+          { t: "d", text: "ZUKO rubs the lamp. ZAYDEN leaps into the air with jazz hands and sunglasses as the GENIE-IN-A-HAT!" },
+          { t: "zayden", c: "GENIE-IN-A-HAT", text: "TEN THOUSAND YEARS in a wooden crate will give you such a crick in the calf! Whoa, it’s good to be out!" },
+          { t: "zuko", c: "OLIVER TWIST", text: "Whoa!! You’re a Genie?! Can you wish Captain Scar-Fagin off the boat?!" },
+          { t: "zayden", c: "GENIE-IN-A-HAT", text: "Kid, I don’t just grant wishes—I bring Broadway magic, unlimited popcorn, and the best backing band on the ocean! Watch this!" }
+        ]
+      },
+      {
+        id: 6, act: 1, title: "The Triple-Dog-Dare Tap Showdown", location: "The S.S. American Ballroom",
+        teaser: "Scar-Fagin's henchmen block the exit, so Ralphie and Timon challenge them to a tap-dance duel!",
+        songId: 5,
+        lines: [
+          { t: "d", text: "ZUKO (as Ralphie) and ZAYDEN (as Timon-Tap-Dancer) burst into the ballroom, surrounded by imaginary pirate-hyenas." },
+          { t: "zuko", c: "RALPHIE THE LOOKOUT", text: "Oh no! Scar-Fagin’s pirate-hyenas locked the ballroom doors! How do we get past them?!" },
+          { t: "zayden", c: "TIMON-TAP-DANCER", text: "Easy, pal! Every Broadway villain has one weakness: unstoppable tap dancing!" },
+          { t: "zuko", c: "RALPHIE THE LOOKOUT", text: "I double-dog-dare you to distract them!" },
+          { t: "zayden", c: "TIMON-TAP-DANCER", text: "Oh, skip the double! I TRIPLE-DOG-DARE YOU to tap-dance with me right now! Show ’em what we’ve got!" },
+          { t: "d", text: "Both brothers strike dramatic tap-dance poses as the upbeat swing music kicks in!" }
+        ]
+      },
+      {
+        id: 7, act: 1, title: "Simba-Boy Takes the Wheel", location: "The Ship's Bridge",
+        teaser: "With the Captain distracted, Simba-Boy grabs the steering wheel and declares himself Captain.",
+        songId: 6,
+        lines: [
+          { t: "d", text: "ZUKO marches onto the Bridge wearing a paper crown as SIMBA-BOY. ZAYDEN follows nervously as CHARLIE BUCKET." },
+          { t: "zuko", c: "SIMBA-BOY", text: "Everything the spotlight touches is our cruise ship! I’m taking the wheel, Charlie!" },
+          { t: "zayden", c: "CHARLIE BUCKET", text: "Uh, Simba-Boy, do you actually know how to drive a chocolate-powered ocean liner?" },
+          { t: "zuko", c: "SIMBA-BOY", text: "How hard can it be?! Left is port, right is starboard, and full speed ahead is AWESOME!" },
+          { t: "zayden", c: "CHARLIE BUCKET", text: "Wait—you’re steering us straight toward a giant purple storm cloud!" },
+          { t: "zuko", c: "SIMBA-BOY", text: "Relax! Nobody tells the future Captain how to steer! Cue my big solo!" }
+        ]
+      },
+      {
+        id: 8, act: 1, title: "The Speck of Dust Mystery", location: "The Crow's Nest",
+        teaser: "Horton hears a warning from Whoville: a second villain is waiting inside the storm.",
+        lines: [
+          { t: "d", text: "Wind howls! ZUKO (as Horton the First Mate) cups his ear. ZAYDEN (as Oompa-Captain) climbs up with a flashlight." },
+          { t: "zuko", c: "HORTON THE FIRST MATE", text: "Hold it! Stop the engines! I hear a tiny voice on this clover! A person’s a person, no matter how small!" },
+          { t: "zayden", c: "OOMPA-CAPTAIN", text: "What are the Whos saying, Horton? Are they asking for more Gobstoppers?" },
+          { t: "zuko", c: "HORTON THE FIRST MATE", text: "No! They say Captain Scar-Fagin isn’t working alone! His brother, Grand Vizier Jafar-Scrooge, summoned this storm!" },
+          { t: "zayden", c: "OOMPA-CAPTAIN", text: "Jafar-Scrooge?! The guy who hates holidays AND musicals?!" },
+          { t: "zuko", c: "HORTON THE FIRST MATE", text: "Yes! He’s heading straight for the deck to steal the Golden Lamp! Come on, we have to warn Oliver and Charlie!" }
+        ]
+      },
+      {
+        id: 9, act: 1, title: "Grand Vizier Jafar-Scrooge Strikes!", location: "The Stormy Main Deck",
+        teaser: "DAD returns for Villain Cameo #2 as Grand Vizier Jafar-Scrooge, stealing the Golden Lamp!",
+        hasDad: true,
+        lines: [
+          { t: "d", text: "LIGHTNING FLASH! DAD enters dramatically wrapping a blanket around his shoulders like a cape as GRAND VIZIER JAFAR-SCROOGE." },
+          { t: "dad", c: "JAFAR-SCROOGE (DAD)", text: "BAH HUMBUG! And MWAHAHAHA! I am Grand Vizier Jafar-Scrooge! Who left all the lights on in this ocean liner?!" },
+          { t: "zayden", c: "GENIE-IN-A-HAT", text: "Uh-oh! That’s Jafar-Scrooge! He’s got a giant staff AND a thermostat!" },
+          { t: "zuko", c: "OLIVER TWIST", text: "Wait—you look EXACTLY like Captain Scar-Fagin!" },
+          { t: "dad", c: "JAFAR-SCROOGE (DAD)", text: "We are evil twins! Now, by the power of Bah-Humbug, I summon this storm and swipe the Golden Lamp! Yoink!" },
+          { t: "d", text: "DAD dramatically mimes snatching the glowing lamp and pointing toward the hallway." },
+          { t: "dad", c: "JAFAR-SCROOGE (DAD)", text: "I’m taking this lamp to Forbidden Homework Island! Good luck catching me without a lifeboat! HAHAHA!" },
+          { t: "zayden", c: "CHARLIE BUCKET", text: "He took the lamp! And the ship is spinning! Abandon ship to the lifeboats!" }
+        ]
+      },
+      {
+        id: 10, act: 1, title: "Act I Finale: Into the Storm!", location: "The Sinking Lifeboat Deck",
+        teaser: "Zuko and Zayden leap into the chocolate lifeboat as the storm sweeps them toward Act II!",
+        songId: 7,
+        lines: [
+          { t: "d", text: "ZUKO (as Oliver) and ZAYDEN (as Charlie) jump onto couch cushions pretending it’s a giant lifeboat rocking in the waves." },
+          { t: "zuko", c: "OLIVER TWIST", text: "Row faster, Charlie! Jafar-Scrooge is getting away with our Golden Lamp!" },
+          { t: "zayden", c: "CHARLIE BUCKET", text: "I’m rowing with a giant candy cane, Oliver! Look ahead—there’s an island with palm trees AND snow!" },
+          { t: "zuko", c: "OLIVER TWIST", text: "That must be the Jungle of Nool! Hold onto your hats—we’re about to crash-land right into Intermission!" },
+          { t: "zayden", c: "CHARLIE BUCKET", text: "Let’s end Act One with a giant showstopper! One jump ahead of the storm!" }
+        ]
+      },
+
+      // --- ACT II ---
+      {
+        id: 11, act: 2, title: "Shipwrecked in the Jungle of Nool", location: "Truffula Beach",
+        teaser: "Act II opens on a tropical beach where Timon-Tap-Dancer and Horton cheer up the crew.",
+        songId: 8,
+        lines: [
+          { t: "d", text: "LIGHTS UP ON ACT II! ZUKO (as Horton) and ZAYDEN (as Timon-Tap-Dancer) wake up on the living room rug, brushing off imaginary sand." },
+          { t: "zuko", c: "HORTON THE FIRST MATE", text: "Ugh… we survived the storm! But the S.S. American is stuck on a reef, and Jafar-Scrooge has the Golden Lamp!" },
+          { t: "zayden", c: "TIMON-TAP-DANCER", text: "Hey, chin up, big guy! Look around—we’re in the Jungle of Nool! There’s Truffula trees, coconuts, and zero chores!" },
+          { t: "zuko", c: "HORTON THE FIRST MATE", text: "How can you be so calm?! Christmas Eve is in two hours!" },
+          { t: "zayden", c: "TIMON-TAP-DANCER", text: "Because out here, we live by one simple motto: Hakuna Ma-Whoville! Sing it with me!" }
+        ]
+      },
+      {
+        id: 12, act: 2, title: "Check-In at the Holiday Inn", location: "The Jungle Holiday Inn Lobby",
+        teaser: "The brothers discover a magical lodge decorated for every holiday at once!",
+        songId: 9,
+        lines: [
+          { t: "d", text: "ZUKO (as Oliver) and ZAYDEN (as Charlie) push open imaginary swinging doors into a twinkling lobby." },
+          { t: "zuko", c: "OLIVER TWIST", text: "Whoa! Look at this place! It’s the Holiday Inn—and it’s decorated for Christmas, Fourth of July, and Halloween all at the same time!" },
+          { t: "zayden", c: "CHARLIE BUCKET", text: "Look at that sign on the wall: 'TONIGHT’S SPECIAL GUEST: KING DAD-AFAR WITH HIS NEW GOLDEN LAMP!'" },
+          { t: "zuko", c: "OLIVER TWIST", text: "That’s it! The villains are throwing a party right here at the Holiday Inn!" },
+          { t: "zayden", c: "CHARLIE BUCKET", text: "Then let’s grab some tinsel, warm up our voices, and get ready for some Happy Holiday Hijinks!" }
+        ]
+      },
+      {
+        id: 13, act: 2, title: "The Oompa-Loompa Trap", location: "The Secret Candy Tunnel",
+        teaser: "Trying to sneak into the villain's lair, Zuko pushes another shiny button—with hilarious results.",
+        songId: 10,
+        lines: [
+          { t: "d", text: "ZUKO (as Wonka’s Apprentice) and ZAYDEN (as Oompa-Captain) crawl through an imaginary secret tunnel." },
+          { t: "zayden", c: "OOMPA-CAPTAIN", text: "Okay, this secret tunnel leads straight to the villain’s vault. Whatever you do, don’t touch the—" },
+          { t: "d", text: "BEEP! ZUKO pokes an imaginary button on the wall." },
+          { t: "zuko", c: "WONKA'S APPRENTICE", text: "Too late! I poked it! Why is the floor turning into giant sticky taffy?!" },
+          { t: "zayden", c: "OOMPA-CAPTAIN", text: "(Sighs dramatically) Every single time! Alright, cue the cautionary Oompa-Loompa song!" }
+        ]
+      },
+      {
+        id: 14, act: 2, title: "The Grand Disguise: Prince Oliver", location: "Outside the Villain's Gates",
+        teaser: "Genie-in-a-Hat transforms Oliver into 'Prince Oliver the Fabulous' to march right past the guards.",
+        songId: 11,
+        lines: [
+          { t: "d", text: "ZAYDEN (as Genie-in-a-Hat) snaps his fingers and drapes a towel/cape over ZUKO’s shoulders." },
+          { t: "zayden", c: "GENIE-IN-A-HAT", text: "Alright, Oliver, we can’t sneak through the front gates looking like shipwrecked stowaways. We need ROYALTY!" },
+          { t: "zuko", c: "OLIVER TWIST", text: "Royalty?! Like… Prince Oliver?!" },
+          { t: "zayden", c: "GENIE-IN-A-HAT", text: "Prince Oliver the Fabulous! Strut like you own seventy-five golden Gobstoppers! Make way, everybody!" },
+          { t: "zuko", c: "OLIVER TWIST", text: "(Struts dramatically) Stand aside, peasants! Prince Oliver has arrived for the buffet!" }
+        ]
+      },
+      {
+        id: 15, act: 2, title: "King Dad-afar's Throne Room", location: "Forbidden Homework Island",
+        teaser: "DAD enters for Villain Cameo #3 as King Dad-afar, issuing ridiculous royal decrees!",
+        hasDad: true,
+        lines: [
+          { t: "d", text: "TRUMPET FANFARE! DAD sits majestically on the couch as KING DAD-AFAR, holding the imaginary Golden Lamp." },
+          { t: "dad", c: "KING DAD-AFAR (DAD)", text: "Ahem! Welcome, 'Prince Oliver'! I am King Dad-afar! Before you enter my ballroom, you must answer my royal riddle!" },
+          { t: "zuko", c: "OLIVER TWIST", text: "Bring it on, Your Villainousness! We’re ready!" },
+          { t: "dad", c: "KING DAD-AFAR (DAD)", text: "Who left the refrigerator door open for forty-five seconds?! AND did you brush your teeth?!" },
+          { t: "zayden", c: "GENIE-IN-A-HAT", text: "(Whispers) Abort! Abort! He’s using ultimate Dad-magic! Grab the lamp on three!" },
+          { t: "zuko", c: "OLIVER TWIST", text: "ONE! TWO! THREE! Yoink!" },
+          { t: "d", text: "ZUKO and ZAYDEN grab the imaginary lamp and sprint away!" },
+          { t: "dad", c: "KING DAD-AFAR (DAD)", text: "Guards! Stop them! Wait—I’m too comfy on this throne. Tell Admiral Grump to catch them in Scene 18!" }
+        ]
+      },
+      {
+        id: 16, act: 2, title: "The Great Snowball Escape", location: "The Snowy Courtyard",
+        teaser: "Ralphie puts on his safety goggles to defend the Golden Lamp from an icy ambush!",
+        songId: 12,
+        lines: [
+          { t: "d", text: "ZUKO (as Ralphie) puts on imaginary safety goggles. ZAYDEN (as Charlie) clutches the glowing Golden Lamp." },
+          { t: "zayden", c: "CHARLIE BUCKET", text: "We got the Golden Lamp back! Look out—the guards are throwing giant snowballs!" },
+          { t: "zuko", c: "RALPHIE THE LOOKOUT", text: "Don’t worry! I’ve been training for this moment my whole life! Safety goggles ON!" },
+          { t: "zayden", c: "CHARLIE BUCKET", text: "Duck! Dodge! We’ve got to make it to the magic carpet on the roof!" },
+          { t: "zuko", c: "RALPHIE THE LOOKOUT", text: "Tell those villains they’re gonna shoot their eyes out! Let’s sing our way out of here!" }
+        ]
+      },
+      {
+        id: 17, act: 2, title: "Magic Carpet Over Whoville", location: "High Above the Clouds",
+        teaser: "Soaring over Whoville and the Pride Lands on a flying rug, the brothers share a soaring duet.",
+        songId: 13,
+        lines: [
+          { t: "d", text: "ZUKO and ZAYDEN sit side-by-side on a pillow or rug, leaning left and right as if flying through the sky." },
+          { t: "zuko", c: "SIMBA-BOY", text: "Whoa… look down there, Charlie! You can see the S.S. American, Whoville, AND the Pride Lands all at once!" },
+          { t: "zayden", c: "CHARLIE BUCKET", text: "This magic carpet is way smoother than the chocolate lifeboat! We’re almost back to the Grand Ballroom!" },
+          { t: "zuko", c: "SIMBA-BOY", text: "You know, brother… switching hats twenty times tonight was exhausting, but it’s been the best adventure ever." },
+          { t: "zayden", c: "CHARLIE BUCKET", text: "Couldn’t agree more! Let’s take it slow for our big soaring Broadway ballad!" }
+        ]
+      },
+      {
+        id: 18, act: 2, title: "The Final Boss: Admiral Grump!", location: "The Grand Holiday Ballroom",
+        teaser: "DAD arrives for his 4th and final Villain Cameo as Admiral Grump—until the Genie casts a tap-dance spell!",
+        hasDad: true,
+        lines: [
+          { t: "d", text: "CRASH! ZUKO and ZAYDEN land in the ballroom. DAD steps forward for his grand finale cameo as ADMIRAL GRUMP." },
+          { t: "dad", c: "ADMIRAL GRUMP (DAD)", text: "HALT! I am Admiral Grump—commander of all four villains! Hand over that Golden Lamp right now, or it’s broccoli for dessert!" },
+          { t: "zuko", c: "OLIVER TWIST", text: "NOT BROCCOLI FOR DESSERT! Genie, we have one wish left—use it now!" },
+          { t: "zayden", c: "GENIE-IN-A-HAT", text: "You got it, boss! Wish number three: I wish Admiral Grump’s grumpy heart grows THREE SIZES—and his shoes start dancing!" },
+          { t: "d", text: "ZAYDEN snaps his fingers! DAD does his funniest, most ridiculous 3-second victory dance." },
+          { t: "dad", c: "ADMIRAL GRUMP (DAD)", text: "Whoa! What is this rhythm?! My grumpiness is melting! You know what… I LOVE musicals! And you two are incredible!" }
+        ]
+      },
+      {
+        id: 19, act: 2, title: "The Golden Lamp Shines Bright", location: "Center Stage — The Holiday Ballroom",
+        teaser: "With all villains redeemed, Willy Wonka's snow machine fills the ballroom with holiday magic.",
+        lines: [
+          { t: "d", text: "ZUKO (as Wonka’s Apprentice) places the glowing Golden Lamp on center stage. ZAYDEN (as Charlie) beams with pride." },
+          { t: "zuko", c: "WONKA'S APPRENTICE", text: "Look! The Golden Lamp is lighting up the whole Holiday Inn! And the chocolate river is flowing again!" },
+          { t: "zayden", c: "CHARLIE BUCKET", text: "Every character from every show is cheering! Even Captain Scar-Fagin, Jafar-Scrooge, and Admiral Grump!" },
+          { t: "zuko", c: "OLIVER TWIST", text: "We did it, brother! We saved the ship, saved the lamp, and saved Christmas Eve!" },
+          { t: "zayden", c: "GENIE-IN-A-HAT", text: "There’s only one thing left to do—bring Dad back out here for the biggest, loudest Mega-Mix Finale in Broadway history!" }
+        ]
+      },
+      {
+        id: 20, act: 2, title: "Curtain Call: The Circle of Broadway!", location: "The Living Room Theatre",
+        teaser: "Zuko, Zayden, and Dad unite for the epic closing number and final bow!",
+        songId: 14,
+        lines: [
+          { t: "d", text: "ALL CAST MEMBERS (Zuko, Zayden, and Dad) line up center stage for the grand finale!" },
+          { t: "zuko", c: "ZUKO", text: "Ladies and gentlemen, thank you for sailing with us on the S.S. American!" },
+          { t: "zayden", c: "ZAYDEN", text: "Give it up for our four-time villain superstar, DAD!" },
+          { t: "dad", c: "DAD", text: "Thank you, thank you! Now hit the final number—and don’t forget to check the Gift tab when the curtain falls!" }
+        ]
+      }
+    ];
+
+    const TRIVIA_QUESTIONS = [
+      { q: "What word is stamped on the side of the Major Award Lamp crate?", opts: ["FRA-GEE-LAY", "WONKA-BAR", "HAKUNA"], ans: 0 },
+      { q: "What fuels the S.S. American's secret engine room?", opts: ["Sea Water", "100% Melted Fudge", "Popcorn"], ans: 1 },
+      { q: "Who played ALL FOUR villains in this show?", opts: ["Horton", "The Cat", "DAD!"], ans: 2 }
+    ];
+
+    /* =========================================================================
+       3. APP STATE & NAVIGATION
+       ========================================================================= */
+    let currentSceneKey = "1"; // "1".."10", "intermission", "11".."20"
+    let currentRoleFilter = "all";
+
+    function switchPage(pageId) {
+      if (pageId !== 'script') stopKaraoke();
+      document.querySelectorAll('.page-panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.remove('text-[#FFD200]');
+        b.classList.add('text-neutral-400');
+      });
+      const nav = document.getElementById('nav-' + pageId);
+      if (nav) {
+        nav.classList.remove('text-neutral-400');
+        nav.classList.add('text-[#FFD200]');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpToScene(key, autoFocusKaraoke = false) {
+      stopKaraoke();
+      currentSceneKey = String(key);
+      document.getElementById('scene-select').value = currentSceneKey;
+      renderActiveScene();
+      switchPage('script');
+      if (autoFocusKaraoke) {
+        setTimeout(() => {
+          const box = document.getElementById('scene-karaoke-box');
+          if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 180);
+      }
+    }
+
+    function setRoleFilter(role) {
+      currentRoleFilter = role;
+      const styles = {
+        all: ['bg-black text-[#FFD200]', 'bg-neutral-200 text-neutral-700'],
+        zuko: ['bg-blue-600 text-white ring-2 ring-black', 'bg-blue-100 text-blue-900 border border-blue-300'],
+        zayden: ['bg-emerald-600 text-white ring-2 ring-black', 'bg-emerald-100 text-emerald-900 border border-emerald-300'],
+        dad: ['bg-red-700 text-[#FFD200] ring-2 ring-black', 'bg-red-100 text-red-900 border border-red-300']
+      };
+      Object.keys(styles).forEach(k => {
+        const el = document.getElementById('rf-' + k);
+        el.className = `py-1.5 rounded-lg text-[11px] font-extrabold transition ${k === role ? styles[k][0] : styles[k][1]}`;
+      });
+      renderActiveScene();
+    }
+
+    /* =========================================================================
+       4. RENDER DIRECTORY PAGES (ACTS & MUSICAL NUMBERS)
+       ========================================================================= */
+    function renderDirectories() {
+      // Populate Scene Dropdown
+      const sel = document.getElementById('scene-select');
+      let opts = `<optgroup label="ACT I (Scenes 1–10)">`;
+      SCENES.filter(s => s.act === 1).forEach(s => {
+        opts += `<option value="${s.id}">Act I, Sc ${s.id}: ${s.title}${s.songId !== undefined ? ' 🎵' : ''}${s.hasDad ? ' 😈' : ''}</option>`;
+      });
+      opts += `</optgroup><option value="intermission">🍿 INTERMISSION (Timer & Trivia)</option><optgroup label="ACT II (Scenes 11–20)">`;
+      SCENES.filter(s => s.act === 2).forEach(s => {
+        opts += `<option value="${s.id}">Act II, Sc ${s.id}: ${s.title}${s.songId !== undefined ? ' 🎵' : ''}${s.hasDad ? ' 😈' : ''}</option>`;
+      });
+      opts += `</optgroup>`;
+      sel.innerHTML = opts;
+
+      // Render Acts & Scenes Page
+      const actsBox = document.getElementById('acts-list-container');
+      const renderActBlock = (actNum, label) => {
+        const list = SCENES.filter(s => s.act === actNum).map(s => `
+          <button onclick="jumpToScene(${s.id})" class="w-full text-left bg-white hover:bg-amber-50 active:scale-[0.99] transition rounded-xl p-3 border border-neutral-200 shadow-sm flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] font-extrabold uppercase text-[#8B0000]">Scene ${s.id}</span>
+                ${s.songId !== undefined ? '<span class="text-[9px] font-bold bg-[#FFD200] text-black px-1.5 py-0.5 rounded">🎵 Song</span>' : ''}
+                ${s.hasDad ? '<span class="text-[9px] font-bold bg-red-700 text-white px-1.5 py-0.5 rounded">😈 Dad Cameo</span>' : ''}
+              </div>
+              <div class="font-serif-stage font-bold text-sm text-black mt-0.5">${s.title}</div>
+              <div class="text-[11px] text-neutral-500 italic">${s.location}</div>
+              <p class="text-xs text-neutral-700 mt-1">${s.teaser}</p>
+            </div>
+            <span class="text-neutral-400 text-lg self-center">›</span>
+          </button>
+        `).join('');
+        return `<div class="space-y-2.5"><h3 class="font-playbill text-lg font-bold text-black border-b-2 border-[#FFD200] pb-1">${label}</h3>${list}</div>`;
+      };
+
+      actsBox.innerHTML =
+        renderActBlock(1, "ACT I — SCENES 1 TO 10") +
+        `<button onclick="jumpToScene('intermission')" class="w-full bg-neutral-900 text-[#FFD200] rounded-xl p-3.5 text-center font-playbill tracking-wider text-base shadow-md border border-[#FFD200]/40">🍿 INTERMISSION • SNACK TIMER &amp; TRIVIA 🍿</button>` +
+        renderActBlock(2, "ACT II — SCENES 11 TO 20");
+
+      // Render Musical Numbers Directory
+      const songsBox = document.getElementById('songs-directory-container');
+      const renderSongAct = (actNum, title) => {
+        const items = SONGS.filter(s => s.act === actNum).map((s, i) => `
+          <div class="bg-white rounded-xl p-3.5 border border-neutral-200 shadow-sm flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[10px] font-extrabold text-[#8B0000] uppercase">Scene ${s.sceneId} • ${s.singer}</div>
+              <div class="font-serif-stage font-bold text-sm text-black">${s.id + 1}. "${s.title}"</div>
+              <div class="text-[11px] text-neutral-500 italic">Modeled on: ${s.modeledOn}</div>
+            </div>
+            <button onclick="jumpToScene(${s.sceneId}, true)" class="shrink-0 bg-[#FFD200] hover:bg-amber-300 active:scale-95 text-black font-extrabold text-[11px] px-3 py-2 rounded-lg shadow">
+              Sing ▶
+            </button>
+          </div>
+        `).join('');
+        return `<div class="space-y-2.5"><h3 class="font-playbill text-lg font-bold text-black border-b-2 border-[#FFD200] pb-1">${title}</h3>${items}</div>`;
+      };
+      songsBox.innerHTML = renderSongAct(1, "ACT I MUSICAL NUMBERS (8 SONGS)") + renderSongAct(2, "ACT II MUSICAL NUMBERS (7 SONGS)");
+    }
+
+    /* =========================================================================
+       5. RENDER ACTIVE SCENE OR INTERMISSION
+       ========================================================================= */
+    function renderActiveScene() {
+      const container = document.getElementById('active-scene-container');
+
+      if (currentSceneKey === 'intermission') {
+        container.innerHTML = `
+          <div class="bg-[#180505] text-white rounded-2xl p-5 border-2 border-[#FFD200] shadow-xl text-center space-y-4">
+            <p class="text-[#FFD200] text-[10px] font-extrabold tracking-[0.25em] uppercase">Curtain Down</p>
+            <h2 class="font-serif-stage text-3xl font-extrabold text-white">INTERMISSION</h2>
+            <p class="text-xs text-amber-100">Grab some popcorn, stretch your tap-dancing legs, and test your Broadway trivia!</p>
+
+            <!-- Snack Break Timer -->
+            <div class="bg-black/50 rounded-xl p-4 border border-white/10 space-y-3">
+              <div class="text-[10px] font-bold uppercase tracking-widest text-neutral-400">Snack Break Countdown</div>
+              <div id="intermission-timer-display" class="font-playbill text-4xl text-[#FFD200] tracking-wider">05:00</div>
+              <div class="flex justify-center gap-2">
+                <button onclick="startIntermissionTimer(5)" class="bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg text-xs font-bold">5 Min</button>
+                <button onclick="startIntermissionTimer(15)" class="bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg text-xs font-bold">15 Min</button>
+                <button onclick="stopIntermissionTimer()" class="bg-red-800/80 hover:bg-red-700 px-3 py-1.5 rounded-lg text-xs font-bold">Stop</button>
+              </div>
+            </div>
+
+            <!-- 3-Question Trivia -->
+            <div class="bg-white/5 rounded-xl p-4 text-left space-y-3 border border-white/10">
+              <div class="text-xs font-extrabold text-[#FFD200] uppercase tracking-wider text-center">🎭 Intermission Trivia</div>
+              ${TRIVIA_QUESTIONS.map((tq, qi) => `
+                <div class="space-y-1.5 border-t border-white/10 pt-2.5 first:border-0 first:pt-0">
+                  <p class="text-xs font-bold text-white">${qi + 1}. ${tq.q}</p>
+                  <div class="grid grid-cols-3 gap-1.5">
+                    ${tq.opts.map((opt, oi) => `
+                      <button onclick="checkTrivia(${qi}, ${oi}, this)" class="trivia-opt-${qi} bg-white/10 hover:bg-white/20 text-[11px] font-semibold py-1.5 px-2 rounded-lg transition">${opt}</button>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <button onclick="jumpToScene(11)" class="w-full bg-[#FFD200] hover:bg-amber-300 text-black font-extrabold py-3.5 rounded-xl text-sm uppercase tracking-wider shadow-lg">
+              💡 Dim the Lights — Start Act II ▶
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const sceneId = parseInt(currentSceneKey, 10);
+      const scene = SCENES.find(s => s.id === sceneId) || SCENES[0];
+
+      const linesHtml = scene.lines.map(l => {
+        if (l.t === 'd') {
+          return `<p class="text-xs italic text-neutral-600 bg-neutral-100 rounded-lg px-3 py-2 border-l-2 border-neutral-400">[${l.text}]</p>`;
+        }
+        let card = "bg-white border-neutral-200";
+        let badge = "bg-neutral-200 text-neutral-800";
+        let opacity = "opacity-100";
+
+        if (l.t === 'zuko') badge = "bg-blue-100 text-blue-900";
+        if (l.t === 'zayden') badge = "bg-emerald-100 text-emerald-900";
+        if (l.t === 'dad') badge = "bg-red-100 text-red-900";
+
+        if (currentRoleFilter !== 'all') {
+          if (currentRoleFilter === l.t) {
+            if (l.t === 'zuko') { card = "bg-blue-50 border-blue-500 ring-2 ring-blue-400/50"; badge = "bg-blue-600 text-white"; }
+            if (l.t === 'zayden') { card = "bg-emerald-50 border-emerald-500 ring-2 ring-emerald-400/50"; badge = "bg-emerald-600 text-white"; }
+            if (l.t === 'dad') { card = "bg-red-50 border-red-600 ring-2 ring-red-500/50"; badge = "bg-red-700 text-[#FFD200]"; }
+          } else {
+            opacity = "opacity-40";
+          }
+        }
+
+        const actorLabel = l.t === 'zuko' ? 'ZUKO' : (l.t === 'zayden' ? 'ZAYDEN' : 'DAD');
+        return `
+          <div class="rounded-xl p-3 border transition-all ${card} ${opacity}">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-playbill text-xs font-bold tracking-wider text-black">${l.c}</span>
+              <span class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full ${badge}">${actorLabel}</span>
+            </div>
+            <p class="text-sm text-neutral-800 leading-relaxed">${l.text}</p>
+          </div>
+        `;
+      }).join('');
+
+      // Inline Word-by-Word Karaoke Player if this scene has a song
+      let karaokeHtml = '';
+      if (scene.songId !== undefined) {
+        const song = SONGS[scene.songId];
+        karaokeHtml = buildKaraokeBoxHtml(song);
+      }
+
+      // Previous / Next Scene Navigation
+      const prevKey = sceneId === 1 ? null : (sceneId === 11 ? 'intermission' : sceneId - 1);
+      const nextKey = sceneId === 10 ? 'intermission' : (sceneId === 20 ? null : sceneId + 1);
+
+      container.innerHTML = `
+        <div class="border-b-2 border-[#8B0000] pb-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#8B0000]">ACT ${scene.act === 1 ? 'I' : 'II'} • SCENE ${scene.id} OF 20</span>
+            ${scene.hasDad ? '<span class="text-[10px] font-extrabold bg-red-700 text-[#FFD200] px-2 py-0.5 rounded-full">😈 DAD CAMEO</span>' : ''}
+          </div>
+          <h2 class="font-serif-stage text-xl font-bold text-black mt-0.5">${scene.title}</h2>
+          <p class="text-xs italic text-neutral-500">${scene.location}</p>
+        </div>
+
+        <div class="space-y-2.5">${linesHtml}</div>
+
+        ${karaokeHtml}
+
+        <!-- Prev / Next Buttons -->
+        <div class="flex items-center justify-between gap-2 pt-3 border-t border-neutral-200">
+          ${prevKey ? `<button onclick="jumpToScene('${prevKey}')" class="flex-1 py-2.5 px-3 rounded-xl bg-neutral-200 hover:bg-neutral-300 text-neutral-900 font-bold text-xs">← Prev Scene</button>` : '<div class="flex-1"></div>'}
+          ${nextKey
+            ? `<button onclick="jumpToScene('${nextKey}')" class="flex-1 py-2.5 px-3 rounded-xl bg-black text-[#FFD200] font-extrabold text-xs uppercase tracking-wider shadow">${nextKey === 'intermission' ? 'Intermission 🍿 →' : 'Next Scene →'}</button>`
+            : `<button onclick="switchPage('surprise')" class="flex-1 py-2.5 px-3 rounded-xl bg-[#FFD200] text-black font-extrabold text-xs uppercase tracking-wider shadow">Open Gift! 🎟️ →</button>`
+          }
+        </div>
+      `;
+
+      if (scene.songId !== undefined) {
+        activeKaraokeSongId = scene.songId;
+      } else {
+        activeKaraokeSongId = null;
+      }
+    }
+
+    function buildKaraokeBoxHtml(song) {
+      const linesMarkup = song.lyrics.map((line, li) => {
+        const words = line.text.split(' ').map((w, wi) =>
+          `<span class="k-word" id="kw-${li}-${wi}">${w}</span>`
+        ).join('');
+        const tagColor = line.s === 'ZUKO' ? 'bg-blue-600 text-white' : (line.s === 'ZAYDEN' ? 'bg-emerald-600 text-white' : (line.s === 'DAD' ? 'bg-red-700 text-[#FFD200]' : 'bg-[#FFD200] text-black'));
+        return `
+          <div class="k-line py-2 px-2 rounded-lg" id="kl-${li}">
+            <span class="inline-block text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded mr-1.5 align-middle ${tagColor}">${line.s}</span>
+            <span class="text-sm sm:text-base font-bold leading-relaxed align-middle">${words}</span>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div id="scene-karaoke-box" class="bg-[#0F111A] text-white rounded-2xl p-4 border-2 border-[#FFD200]/70 shadow-xl space-y-3 mt-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[9px] font-extrabold uppercase tracking-widest bg-[#FFD200] text-black px-2 py-0.5 rounded-full">🎤 Musical Number #${song.id + 1}</span>
+              <h3 class="font-serif-stage text-lg font-bold text-[#FFD200] mt-1 leading-tight">${song.title}</h3>
+              <p class="text-[10px] text-neutral-400">Modeled on: ${song.modeledOn}</p>
+            </div>
+            <span id="k-singer-pill" class="shrink-0 text-[10px] font-extrabold px-2 py-1 rounded-full bg-white/10 text-white">READY</span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+            <div id="k-progress-bar" class="h-full bg-[#FFD200] w-0 transition-all duration-150"></div>
+          </div>
+
+          <!-- Scrollable Incremental Word-by-Word Lyrics Box -->
+          <div id="k-lyrics-scroll" class="bg-black/65 border border-white/10 rounded-xl p-3 h-52 overflow-y-auto space-y-1 scroll-smooth">
+            ${linesMarkup}
+          </div>
+
+          <!-- Play / Restart Controls -->
+          <div class="flex items-center gap-2">
+            <button onclick="toggleKaraoke()" id="k-play-btn" class="flex-1 bg-[#FFD200] hover:bg-amber-300 active:scale-[0.98] text-black font-extrabold py-2.5 rounded-xl text-xs uppercase tracking-wider shadow">
+              ▶ Play Karaoke
+            </button>
+            <button onclick="restartKaraoke()" class="bg-white/15 hover:bg-white/25 text-white font-bold py-2.5 px-3.5 rounded-xl text-xs">
+              ↺ Restart
+            </button>
+          </div>
+
+          <!-- Tempo & Guide Melody Controls -->
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/10 text-[10px]">
+            <div class="flex items-center gap-1">
+              <span class="text-neutral-400 font-bold mr-1">Tempo:</span>
+              <button onclick="setTempo(0.75)" id="kt-075" class="kt-btn px-2 py-1 rounded bg-white/10 text-neutral-300 font-bold">0.75x</button>
+              <button onclick="setTempo(1.0)" id="kt-100" class="kt-btn px-2 py-1 rounded bg-[#FFD200] text-black font-bold">1.0x</button>
+              <button onclick="setTempo(1.2)" id="kt-120" class="kt-btn px-2 py-1 rounded bg-white/10 text-neutral-300 font-bold">1.2x</button>
+            </div>
+            <button onclick="toggleGuideMelody()" id="k-guide-btn" class="px-2.5 py-1 rounded bg-emerald-600 text-white font-bold">
+              Guide: ON
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       6. INTERMISSION TIMER & TRIVIA
+       ========================================================================= */
+    let timerInterval = null;
+    function startIntermissionTimer(mins) {
+      stopIntermissionTimer();
+      let secs = mins * 60;
+      const update = () => {
+        const m = String(Math.floor(secs / 60)).padStart(2, '0');
+        const s = String(secs % 60).padStart(2, '0');
+        const el = document.getElementById('intermission-timer-display');
+        if (el) el.textContent = `${m}:${s}`;
+        if (secs <= 0) {
+          stopIntermissionTimer();
+          playBroadwayFanfare();
+        }
+        secs--;
+      };
+      update();
+      timerInterval = setInterval(update, 1000);
+    }
+    function stopIntermissionTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    }
+    function checkTrivia(qi, oi, btn) {
+      const correct = TRIVIA_QUESTIONS[qi].ans === oi;
+      document.querySelectorAll('.trivia-opt-' + qi).forEach(b => {
+        b.classList.remove('bg-emerald-600', 'bg-red-700');
+        b.classList.add('bg-white/10');
+      });
+      btn.classList.remove('bg-white/10');
+      btn.classList.add(correct ? 'bg-emerald-600' : 'bg-red-700');
+    }
+
+    /* =========================================================================
+       7. WEB AUDIO API SYNTHESIZER + INCREMENTAL WORD-BY-WORD KARAOKE ENGINE
+       ========================================================================= */
+    let audioCtx = null;
+    let noiseBuffer = null;
+    let activeKaraokeSongId = null;
+    let isKaraokePlaying = false;
+    let guideMelodyOn = true;
+    let tempoMult = 1.0;
+    let kStep = 0; // Each lyric line = 16 eighth-note steps (2 bars of 4/4)
+    let kTimer = null;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+        const sz = audioCtx.sampleRate * 0.4;
+        noiseBuffer = audioCtx.createBuffer(1, sz, audioCtx.sampleRate);
+        const d = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < sz; i++) d[i] = Math.random() * 2 - 1;
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playKick(t) {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(135, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.11);
+      g.gain.setValueAtTime(0.45, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+      o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + 0.15);
+    }
+    function playSnare(t) {
+      if (!noiseBuffer) return;
+      const n = audioCtx.createBufferSource(); n.buffer = noiseBuffer;
+      const f = audioCtx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 1100;
+      const g = audioCtx.createGain(); g.gain.setValueAtTime(0.18, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+      n.connect(f); f.connect(g); g.connect(audioCtx.destination); n.start(t); n.stop(t + 0.11);
+    }
+    function playBass(m, t, d) {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(midiToFreq(m), t);
+      g.gain.setValueAtTime(0.28, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+      o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + d + 0.02);
+    }
+    function playChord(notes, t, d) {
+      notes.forEach(m => {
+        const o = audioCtx.createOscillator(), f = audioCtx.createBiquadFilter(), g = audioCtx.createGain();
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(midiToFreq(m), t);
+        f.type = 'lowpass'; f.frequency.setValueAtTime(1300, t);
+        g.gain.setValueAtTime(0.055, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+        o.connect(f); f.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + d + 0.02);
+      });
+    }
+    function playLead(m, t, d) {
+      if (!m || !guideMelodyOn) return;
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(midiToFreq(m), t);
+      g.gain.setValueAtTime(0.22, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+      o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + d + 0.02);
+    }
+
+    function updateWordHighlights(song, step) {
+      const STEPS_PER_LINE = 16;
+      const totalSteps = song.lyrics.length * STEPS_PER_LINE;
+      const lineIdx = Math.floor(step / STEPS_PER_LINE);
+      const stepInLine = step % STEPS_PER_LINE;
+
+      // Update Progress Bar
+      const pBar = document.getElementById('k-progress-bar');
+      if (pBar) pBar.style.width = Math.min(100, ((step + 1) / totalSteps) * 100) + '%';
+
+      // Update Singer Pill
+      const pill = document.getElementById('k-singer-pill');
+      if (pill && song.lyrics[lineIdx]) pill.textContent = song.lyrics[lineIdx].s;
+
+      // Highlight Lines & Incremental Words
+      song.lyrics.forEach((line, li) => {
+        const lineEl = document.getElementById(`kl-${li}`);
+        if (!lineEl) return;
+        const words = line.text.split(' ');
+        if (li === lineIdx) {
+          lineEl.classList.add('active-line');
+          if (stepInLine === 0) {
+            lineEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          const activeWordIdx = Math.min(words.length - 1, Math.floor((stepInLine / STEPS_PER_LINE) * words.length));
+          words.forEach((_, wi) => {
+            const wEl = document.getElementById(`kw-${li}-${wi}`);
+            if (!wEl) return;
+            wEl.classList.remove('past', 'active');
+            if (wi < activeWordIdx) wEl.classList.add('past');
+            else if (wi === activeWordIdx) wEl.classList.add('active');
+          });
+        } else {
+          lineEl.classList.remove('active-line');
+          words.forEach((_, wi) => {
+            const wEl = document.getElementById(`kw-${li}-${wi}`);
+            if (!wEl) return;
+            wEl.classList.remove('past', 'active');
+            if (li < lineIdx) wEl.classList.add('past');
+          });
+        }
+      });
+    }
+
+    function karaokeTick() {
+      if (!isKaraokePlaying || activeKaraokeSongId === null) return;
+      const song = SONGS[activeKaraokeSongId];
+      const totalSteps = song.lyrics.length * 16;
+
+      if (kStep >= totalSteps) {
+        stopKaraoke();
+        return;
+      }
+
+      const now = audioCtx.currentTime;
+      const stepDur = (60 / (song.bpm * tempoMult)) / 2; // eighth-note
+      const barIdx = Math.floor(kStep / 4) % song.chords.length;
+      const beat = kStep % 4;
+
+      if (beat === 0) {
+        playKick(now);
+        playBass(song.bass[barIdx], now, stepDur * 1.8);
+        playChord(song.chords[barIdx], now, stepDur * 1.8);
+      } else if (beat === 2) {
+        playSnare(now);
+        playBass(song.bass[barIdx] + 7, now, stepDur * 1.4);
+      }
+
+      const mel = song.melody[kStep % song.melody.length];
+      playLead(mel, now, stepDur * 0.9);
+
+      updateWordHighlights(song, kStep);
+
+      kStep++;
+      kTimer = setTimeout(karaokeTick, stepDur * 1000);
+    }
+
+    function toggleKaraoke() {
+      ensureAudio();
+      if (isKaraokePlaying) {
+        isKaraokePlaying = false;
+        if (kTimer) clearTimeout(kTimer);
+        const btn = document.getElementById('k-play-btn');
+        if (btn) btn.textContent = '▶ Resume Karaoke';
+      } else {
+        isKaraokePlaying = true;
+        const btn = document.getElementById('k-play-btn');
+        if (btn) btn.textContent = '❚❚ Pause Karaoke';
+        karaokeTick();
+      }
+    }
+
+    function stopKaraoke() {
+      isKaraokePlaying = false;
+      kStep = 0;
+      if (kTimer) { clearTimeout(kTimer); kTimer = null; }
+      const btn = document.getElementById('k-play-btn');
+      if (btn) btn.textContent = '▶ Play Karaoke';
+    }
+
+    function restartKaraoke() {
+      stopKaraoke();
+      toggleKaraoke();
+    }
+
+    function setTempo(mult) {
+      tempoMult = mult;
+      const map = { 0.75: 'kt-075', 1.0: 'kt-100', 1.2: 'kt-120' };
+      Object.entries(map).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = parseFloat(k) === mult
+          ? 'kt-btn px-2 py-1 rounded bg-[#FFD200] text-black font-bold'
+          : 'kt-btn px-2 py-1 rounded bg-white/10 text-neutral-300 font-bold';
+      });
+    }
+
+    function toggleGuideMelody() {
+      guideMelodyOn = !guideMelodyOn;
+      const btn = document.getElementById('k-guide-btn');
+      if (!btn) return;
+      btn.textContent = guideMelodyOn ? 'Guide: ON' : 'Guide: OFF';
+      btn.className = guideMelodyOn
+        ? 'px-2.5 py-1 rounded bg-emerald-600 text-white font-bold'
+        : 'px-2.5 py-1 rounded bg-neutral-700 text-neutral-300 font-bold';
+    }
+
+    /* =========================================================================
+       8. CURTAIN REVEAL, FANFARE, CONFETTI & PARENT MODE
+       ========================================================================= */
+    function playBroadwayFanfare() {
+      ensureAudio();
+      const now = audioCtx.currentTime;
+      [{m:60,t:0,d:0.15},{m:64,t:0.14,d:0.15},{m:67,t:0.28,d:0.15},{m:72,t:0.44,d:0.65},{m:76,t:0.44,d:0.65},{m:79,t:0.44,d:0.65}].forEach(n => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(midiToFreq(n.m), now + n.t);
+        g.gain.setValueAtTime(0.22, now + n.t); g.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+        o.connect(g); g.connect(audioCtx.destination); o.start(now + n.t); o.stop(now + n.t + n.d + 0.05);
+      });
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+      const colors = ['#FFD200', '#DC2626', '#38BDF8', '#FFFFFF', '#10B981'];
+      const parts = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width, y: -20 - Math.random() * 100,
+        w: 6 + Math.random() * 6, h: 8 + Math.random() * 8,
+        vx: (Math.random() - 0.5) * 4, vy: 3 + Math.random() * 4.5,
+        rot: Math.random() * 6, vrot: (Math.random() - 0.5) * 0.2,
+        c: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      let f = 0;
+      (function anim() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        parts.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.fillStyle = p.c; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
+        });
+        if (++f < 140) requestAnimationFrame(anim);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      })();
+    }
+
+    function openCurtain() {
+      stopKaraoke();
+      document.getElementById('curtain-stage').classList.add('curtains-open');
+      const p = document.getElementById('curtain-prompt');
+      p.style.opacity = '0';
+      setTimeout(() => p.style.display = 'none', 500);
+      playBroadwayFanfare();
+      launchConfetti();
+    }
+    function replayFanfareAndConfetti() { playBroadwayFanfare(); launchConfetti(); }
+
+    function loadSurpriseConfig() {
+      let cfg = DEFAULT_SURPRISE_CONFIG;
+      try { const s = localStorage.getItem('golden_lamp_surprise_v2'); if (s) cfg = JSON.parse(s); } catch (e) {}
+      document.getElementById('surprise-title-display').textContent = cfg.title;
+      document.getElementById('surprise-desc-display').textContent = cfg.desc;
+      document.getElementById('surprise-date-display').textContent = cfg.date;
+      return cfg;
+    }
+    function openParentModal() {
+      const cfg = loadSurpriseConfig();
+      document.getElementById('edit-surprise-title').value = cfg.title;
+      document.getElementById('edit-surprise-desc').value = cfg.desc;
+      document.getElementById('edit-surprise-date').value = cfg.date;
+      document.getElementById('parent-modal').classList.remove('hidden');
+      document.getElementById('parent-modal').classList.add('flex');
+    }
+    function closeParentModal() {
+      document.getElementById('parent-modal').classList.add('hidden');
+      document.getElementById('parent-modal').classList.remove('flex');
+    }
+    function saveSurpriseConfig() {
+      const cfg = {
+        title: document.getElementById('edit-surprise-title').value.trim() || DEFAULT_SURPRISE_CONFIG.title,
+        desc: document.getElementById('edit-surprise-desc').value.trim() || DEFAULT_SURPRISE_CONFIG.desc,
+        date: document.getElementById('edit-surprise-date').value.trim() || DEFAULT_SURPRISE_CONFIG.date
+      };
+      try { localStorage.setItem('golden_lamp_surprise_v2', JSON.stringify(cfg)); } catch (e) {}
+      loadSurpriseConfig(); closeParentModal();
+    }
+    function resetSurpriseConfig() {
+      try { localStorage.removeItem('golden_lamp_surprise_v2'); } catch (e) {}
+      loadSurpriseConfig(); closeParentModal();
+    }
+
+    window.onload = function () {
+      renderDirectories();
+      renderActiveScene();
+      loadSurpriseConfig();
+    };
+  </script>
+</body>
+</html>
